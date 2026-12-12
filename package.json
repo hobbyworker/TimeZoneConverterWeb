@@ -1,0 +1,46 @@
+{
+  "name": "time-zone-converter-web",
+  "version": "1.0.0",
+  "description": "A web component that reads a time written for another time zone, as an overseas article or announcement writes it, and shows it in your own.",
+  "license": "MIT",
+  "author": "hobbyworker",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hobbyworker/TimeZoneConverterWeb.git"
+  },
+  "homepage": "https://github.com/hobbyworker/TimeZoneConverterWeb#readme",
+  "bugs": "https://github.com/hobbyworker/TimeZoneConverterWeb/issues",
+  "keywords": [
+    "time-zone",
+    "timezone",
+    "timezone-converter",
+    "daylight-saving-time",
+    "web-components",
+    "lit"
+  ],
+  "exports": {
+    ".": "./dist/time-zone-converter.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  }
+}

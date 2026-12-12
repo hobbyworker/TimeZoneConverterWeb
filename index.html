@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TimeZoneConverterWeb demo</title>
+    <script>
+      // The page's own light or dark choice, kept in localStorage: it only sets color-scheme on <html>.
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('demo-theme');
+        } catch {}
+        if (stored === 'light' || stored === 'dark') document.documentElement.style.colorScheme = stored;
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #252627);
+        --fg: light-dark(#161209, #c9cacc);
+        --muted: light-dark(#6b6f76, #9a9ea6);
+        --line: light-dark(#e5e7eb, #3a3c40);
+      }
+      /* Hands the page's color-scheme to the tool. Without this line the tool follows the device. */
+      time-zone-converter {
+        color-scheme: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Noto Sans',
+          'Apple SD Gothic Neo',
+          'Noto Sans KR',
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      header strong {
+        font-size: 1.1rem;
+      }
+      header label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 1.5rem 16px 3rem;
+      }
+    </style>
+    <script type="module" src="/src/auto.ts"></script>
+  </head>
+  <body>
+    <header>
+      <strong>TimeZoneConverterWeb</strong>
+      <span>
+        <label>
+          Language
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+            <option value="ja">日本語</option>
+            <option value="zh-hans">简体中文</option>
+            <option value="zh-hant">繁體中文</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="es">Español (España)</option>
+            <option value="es-419">Español (Latinoamérica)</option>
+            <option value="fr">Français</option>
+            <option value="pt">Português (Portugal)</option>
+            <option value="pt-br">Português (Brasil)</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pl">Polski</option>
+            <option value="ru">Русский</option>
+            <option value="th">ไทย</option>
+            <option value="ar">العربية</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="tr">Türkçe</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </label>
+        <label>
+          Theme
+          <select id="theme">
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </span>
+    </header>
+    <main>
+      <time-zone-converter></time-zone-converter>
+    </main>
+    <script type="module">
+      const root = document.documentElement;
+      const lang = document.getElementById('lang');
+      const theme = document.getElementById('theme');
+      const params = new URLSearchParams(location.search);
+      // Like a real page in that language: Arabic pages are dir="rtl" (the tool sets its own direction either way).
+      const setLang = (value) => {
+        root.lang = value;
+        root.dir = ['ar', 'fa', 'he', 'ur'].includes(value.split('-')[0]) ? 'rtl' : 'ltr';
+      };
+      const initialLang = params.get('lang');
+      if (initialLang) setLang(initialLang);
+      lang.value = root.lang;
+      theme.value = root.style.colorScheme || 'auto';
+      lang.addEventListener('change', () => setLang(lang.value));
+      theme.addEventListener('change', () => {
+        root.style.colorScheme = theme.value === 'auto' ? '' : theme.value;
+        try {
+          localStorage.setItem('demo-theme', theme.value);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>
