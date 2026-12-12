@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="应用图标"></p>
+
 <h1 align="center">网页版时区转换器</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/zh-hans/services/time-zone-converter/">网站</a> · <a href="https://hobbyworker.me/zh-hans/projects/time-zone-converter/">博客</a> · <a href="mailto:support@hobbyworker.me">联系</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -38,7 +42,7 @@
 
 本工具提供 22 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、葡萄牙语（葡萄牙、巴西）、荷兰语、瑞典语、波兰语、俄语、土耳其语、阿拉伯语、印地语、泰语、印度尼西亚语和越南语。工具会跟随所在页面的语言，其他语言则显示为英语。时区名称、日期和星期由浏览器按各语言生成。浅色或深色默认跟随设备设置；页面把自己的设置传给它时，则跟随页面的深色模式。
 
-本仓库的源代码采用 MIT 许可证。
+本仓库的源代码采用 MIT 许可证。顶部的图标仅供展示，不在 MIT 许可证的范围内，用本仓库构建出的文件中也不包含它。
 
 ## 试用
 

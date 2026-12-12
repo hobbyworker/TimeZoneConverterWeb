@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="Ikon aplikasi"></p>
+
 <h1 align="center">Konverter zona waktu untuk web</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/id/services/time-zone-converter/">Situs web</a> · <a href="https://hobbyworker.me/id/projects/time-zone-converter/">Blog</a> · <a href="mailto:support@hobbyworker.me">Kontak</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -52,7 +56,8 @@ Turki, Arab, Hindi, Thai, Indonesia, dan Vietnam. Alat ini mengikuti bahasa hala
 lainnya, alat ini tampil dalam bahasa Inggris. Nama zona waktu, tanggal, dan hari dibuat oleh browser dalam setiap
 bahasa. Tampilan terang atau gelap mengikuti pengaturan perangkat, atau mode gelap halaman bila halaman meneruskannya.
 
-Kode sumber di repositori ini berlisensi MIT.
+Kode sumber di repositori ini berlisensi MIT. Ikon di bagian atas hanya ditampilkan sebagai gambaran: ikon itu
+tidak dicakup lisensi MIT dan tidak disertakan dalam hasil build dari repositori ini.
 
 ## Coba langsung
 

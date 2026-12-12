@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="Icône de l’app"></p>
+
 <h1 align="center">Convertisseur de fuseaux horaires pour le Web</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/fr/services/time-zone-converter/">Site web</a> · <a href="https://hobbyworker.me/fr/projects/time-zone-converter/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contact</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <b>Français</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -55,7 +59,9 @@ l’accueille. Dans les autres langues, il s’affiche en anglais. Les noms des 
 jours de la semaine sont fournis par le navigateur dans chaque langue. Clair ou sombre, il suit le réglage de
 l’appareil, ou le mode sombre de la page quand celle-ci le lui transmet.
 
-Le code source de ce dépôt est sous licence MIT.
+Le code source de ce dépôt est sous licence MIT. L’icône en haut de la page n’est présentée qu’à titre
+d’illustration : elle n’est pas couverte par la licence MIT et n’est pas incluse dans les compilations issues de ce
+dépôt.
 
 ## Essayer
 

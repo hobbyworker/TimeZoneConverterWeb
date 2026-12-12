@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="Icona dell’app"></p>
+
 <h1 align="center">Convertitore di fusi orari per il web</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/it/services/time-zone-converter/">Sito web</a> · <a href="https://hobbyworker.me/it/projects/time-zone-converter/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contatti</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <b>Italiano</b> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -55,7 +59,8 @@ della pagina in cui si trova. Nelle altre lingue appare in inglese. I nomi dei f
 settimana li fornisce il browser in ciascuna lingua. Chiaro o scuro segue l’impostazione del dispositivo, oppure la
 modalità scura della pagina quando la pagina gliela passa.
 
-Il codice sorgente di questo repository è distribuito con licenza MIT.
+Il codice sorgente di questo repository è distribuito con licenza MIT. L’icona in alto è mostrata solo a titolo
+illustrativo: non è coperta dalla licenza MIT e non è inclusa nelle build ottenute da questo repository.
 
 ## Provalo
 

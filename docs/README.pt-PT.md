@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="Ícone da aplicação"></p>
+
 <h1 align="center">Conversor de fusos horários para a web</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/pt/services/time-zone-converter/">Site</a> · <a href="https://hobbyworker.me/pt/projects/time-zone-converter/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contacto</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>Português (Portugal)</b> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -55,7 +59,8 @@ está. Em qualquer outro idioma, aparece em inglês. Os nomes dos fusos horário
 browser, em cada idioma. O modo claro ou escuro segue a definição do dispositivo, ou o modo escuro da página, se a
 página o transmitir.
 
-O código-fonte deste repositório está sob a licença MIT.
+O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: não
+está abrangido pela licença MIT, e o que for compilado a partir deste repositório não o inclui.
 
 ## Experimentar
 

@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="ऐप आइकॉन"></p>
+
 <h1 align="center">वेब के लिए टाइम ज़ोन कन्वर्टर</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/hi/services/time-zone-converter/">वेबसाइट</a> · <a href="https://hobbyworker.me/hi/projects/time-zone-converter/">ब्लॉग</a> · <a href="mailto:support@hobbyworker.me">संपर्क</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>हिन्दी</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -38,7 +42,8 @@
 
 यह टूल 22 भाषाओं में उपलब्ध है — अंग्रेज़ी, कोरियाई, जापानी, चीनी (सरलीकृत और पारंपरिक), जर्मन, स्पेनिश (स्पेन और लैटिन अमेरिका), फ़्रेंच, इतालवी, पुर्तगाली (पुर्तगाल और ब्राज़ील), डच, स्वीडिश, पोलिश, रूसी, तुर्की, अरबी, हिन्दी, थाई, इंडोनेशियाई और वियतनामी — और जिस पेज पर लगा हो, उसकी भाषा अपनाता है। बाकी भाषाओं में यह अंग्रेज़ी में दिखता है। टाइम ज़ोन के नाम, तारीखें और हफ़्ते के दिन हर भाषा में ब्राउज़र से आते हैं। लाइट या डार्क रंग डिवाइस की सेटिंग के अनुसार होते हैं, या पेज अपनी सेटिंग आगे दे तो पेज के अनुसार।
 
-इस रिपॉज़िटरी का सोर्स कोड MIT लाइसेंस के तहत है।
+इस रिपॉज़िटरी का सोर्स कोड MIT लाइसेंस के तहत है। सबसे ऊपर का आइकॉन सिर्फ़ दिखाने के लिए है: यह MIT लाइसेंस में
+शामिल नहीं है, और इस रिपॉज़िटरी से बने बिल्ड में नहीं आता।
 
 ## आज़माकर देखें
 

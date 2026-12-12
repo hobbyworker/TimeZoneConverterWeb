@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="앱 아이콘"></p>
+
 <h1 align="center">웹에서 쓰는 시간대 변환기</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/ko/services/time-zone-converter/">웹사이트</a> · <a href="https://hobbyworker.me/ko/projects/time-zone-converter/">블로그</a> · <a href="mailto:support@hobbyworker.me">문의</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -48,7 +52,7 @@
 요일은 브라우저가 언어마다 만들어 줍니다. 라이트 · 다크는 기본으로 기기 설정을 따르고, 페이지가 넘겨 주면 페이지의 다크 모드를
 따릅니다.
 
-이 저장소의 소스는 MIT 라이선스입니다.
+이 저장소의 소스는 MIT 라이선스입니다. 맨 위의 아이콘은 보여 드리려고 둔 그림으로, MIT 라이선스에 포함되지 않고 이 저장소로 빌드한 결과에도 들어가지 않습니다.
 
 ## 써 보기
 

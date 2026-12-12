@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="App-Symbol"></p>
+
 <h1 align="center">Zeitzonenrechner im Web</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/de/services/time-zone-converter/">Website</a> · <a href="https://hobbyworker.me/de/projects/time-zone-converter/">Blog</a> · <a href="mailto:support@hobbyworker.me">Kontakt</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <b>Deutsch</b> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -55,7 +59,8 @@ auf Englisch. Namen der Zeitzonen, Datumsangaben und Wochentage liefert der Brow
 oder dunkel richtet sich nach der Einstellung des Geräts oder nach dem Dunkelmodus der Seite, wenn die Seite ihn
 weitergibt.
 
-Der Quellcode in diesem Repository steht unter der MIT-Lizenz.
+Der Quellcode in diesem Repository steht unter der MIT-Lizenz. Das Symbol ganz oben dient nur der Anschauung: Es
+fällt nicht unter die MIT-Lizenz und ist in Builds aus diesem Repository nicht enthalten.
 
 ## Ausprobieren
 

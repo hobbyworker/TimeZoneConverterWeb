@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="Значок приложения"></p>
+
 <h1 align="center">Конвертер часовых поясов для веба</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/ru/services/time-zone-converter/">Сайт</a> · <a href="https://hobbyworker.me/ru/projects/time-zone-converter/">Блог</a> · <a href="mailto:support@hobbyworker.me">Связаться</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <b>Русский</b> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -52,7 +56,8 @@
 Названия часовых поясов, даты и дни недели на каждом языке даёт сам браузер. Светлая или тёмная тема следует
 настройке устройства или теме страницы, если страница её передаёт.
 
-Исходный код в этом репозитории распространяется по лицензии MIT.
+Исходный код в этом репозитории распространяется по лицензии MIT. Значок вверху показан только для справки: он не
+подпадает под лицензию MIT, и сборки из этого репозитория его не содержат.
 
 ## Попробовать
 

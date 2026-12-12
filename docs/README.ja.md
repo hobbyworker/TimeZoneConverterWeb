@@ -1,3 +1,5 @@
+<p align="center"><img src="../.github/icon.png" width="128" height="128" alt="アプリアイコン"></p>
+
 <h1 align="center">Web用タイムゾーン変換ツール</h1>
 
 <p align="center">
@@ -7,6 +9,8 @@
   <img alt="Lit 3" src="https://img.shields.io/badge/Lit-3-324FFF?logo=lit&logoColor=white">
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
+
+<p align="center"><a href="https://hobbyworker.me/ja/services/time-zone-converter/">ウェブサイト</a> · <a href="https://hobbyworker.me/ja/projects/time-zone-converter/">ブログ</a> · <a href="mailto:support@hobbyworker.me">お問い合わせ</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español (España)</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <b>日本語</b> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
@@ -38,7 +42,7 @@ UTCとGMT、PT・PST・PDT、ET・EST・EDT、CET・CEST、BST、IST、JST、KST
 
 このツールは22の言語で表示されます：英語・韓国語・日本語・中国語（簡体字・繁体字）・ドイツ語・スペイン語（スペイン・中南米）・フランス語・イタリア語・ポルトガル語（ポルトガル・ブラジル）・オランダ語・スウェーデン語・ポーランド語・ロシア語・トルコ語・アラビア語・ヒンディー語・タイ語・インドネシア語・ベトナム語。置かれたページの言語に従い、それ以外の言語では英語で表示されます。タイムゾーン名・日付・曜日は、ブラウザが各言語で表示します。ライト・ダークは標準では端末の設定に従い、ページが引き渡せばページのダークモードに従います。
 
-このリポジトリのソースはMITライセンスです。
+このリポジトリのソースはMITライセンスです。冒頭のアイコンは紹介のために置いた画像で、MITライセンスの対象外です。このリポジトリからビルドしたものにも含まれません。
 
 ## 試してみる
 
