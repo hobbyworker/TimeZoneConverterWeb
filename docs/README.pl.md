@@ -59,7 +59,8 @@ sama przeglądarka. Jasny lub ciemny wygląd zależy od ustawienia urządzenia a
 go przekaże.
 
 Kod źródłowy w tym repozytorium jest objęty licencją MIT. Ikona na górze jest pokazana wyłącznie poglądowo: nie
-obejmuje jej licencja MIT i nie ma jej w komponencie zbudowanym z tego repozytorium.
+obejmuje jej licencja MIT, lecz CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), i nie ma
+jej w kompilacjach zbudowanych z tego repozytorium.
 
 ## Wypróbuj
 
@@ -193,6 +194,7 @@ src/
 tests/          Vitest — wszystkie formaty powyżej, przeliczenia przy zmianach czasu letniego, katalogi, listy
 docs/           te pliki README
 index.html      strona demonstracyjna
+LICENSES/       licencja ikony na górze (CC BY-SA 4.0)
 ```
 
 Każdy katalog ma te same klucze i symbole zastępcze co `en.ts`; pilnują tego kontrola typów i testy. Wszystkie
@@ -208,3 +210,8 @@ odczytywane formaty są w `tests/parse.test.ts`.
 - Przeglądarka rysuje pola daty i godziny oraz ich okienka we własnym języku, a nie w języku strony.
 - Nazwy stref czasowych różnią się w zależności od przeglądarki. Gdy przeglądarka nie ma nazwy dla strefy w danym dniu,
   używana jest krótsza nazwa albo miasto.
+
+## Licencja
+
+MIT — zobacz [LICENSE](../LICENSE). Ikona na górze: CC BY-SA 4.0 — zobacz
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

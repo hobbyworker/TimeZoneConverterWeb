@@ -56,8 +56,9 @@ page it sits in. Other languages get English. Time zone names, dates and weekday
 each language. Its colours follow the device's light or dark setting, or the page's own when the page passes
 it on.
 
-The source in this repository is MIT licensed. The icon at the top is shown for reference only: it is not covered
-by the MIT license, and builds from this repository don't include it.
+The source in this repository is MIT licensed. The icon at the top is shown for reference: it is not covered by the
+MIT license but by CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt)), and builds from this
+repository don't include it.
 
 ## Try it
 
@@ -190,6 +191,7 @@ src/
 tests/          Vitest — every format above, conversions across daylight saving changes, the catalogs, the lists
 docs/           these READMEs
 index.html      the demo page
+LICENSES/       the licence of the icon at the top (CC BY-SA 4.0)
 ```
 
 Every catalog has the same keys and placeholders as `en.ts`; the type checker and the tests make sure of it.
@@ -205,3 +207,7 @@ Every format it reads is in `tests/parse.test.ts`.
 - The browser draws the date and time fields, and their pop-ups, in its own language rather than the page's.
 - Time zone names vary from browser to browser. When one has no name for a zone at a date, a shorter name or
   the city is used.
+
+## License
+
+MIT — see [LICENSE](LICENSE). The icon at the top: CC BY-SA 4.0 — see [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt).

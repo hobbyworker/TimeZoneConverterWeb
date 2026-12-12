@@ -59,8 +59,9 @@ en cualquier otro idioma, aparece en inglés. Los nombres de las zonas horarias,
 los pone el navegador en cada idioma. El modo claro u oscuro sigue la configuración del dispositivo, o el modo
 oscuro de la página cuando la página se lo pasa.
 
-El código fuente de este repositorio tiene licencia MIT. El ícono de arriba se muestra solo como referencia: no
-está cubierto por la licencia MIT y lo que compiles desde este repositorio no lo incluye.
+El código fuente de este repositorio tiene licencia MIT. El icono de arriba se muestra solo como referencia: no está
+cubierto por la licencia MIT, sino por CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), y
+las compilaciones de este repositorio no lo incluyen.
 
 ## Pruébalo
 
@@ -199,6 +200,7 @@ src/
 tests/          Vitest — todos los formatos de arriba, conversiones a través de los cambios de hora, los catálogos, las listas
 docs/           estos README
 index.html      la página de demostración
+LICENSES/       la licencia del icono de arriba (CC BY-SA 4.0)
 ```
 
 Todos los catálogos tienen las mismas claves y marcadores de posición que `en.ts`; el verificador de tipos y las
@@ -215,3 +217,8 @@ pruebas se encargan de verificarlo. Todos los formatos que lee están en `tests/
   página.
 - Los nombres de las zonas horarias varían de un navegador a otro. Cuando uno no tiene nombre para una zona en una
   fecha, se usa un nombre más corto o la ciudad.
+
+## Licencia
+
+MIT — consulta [LICENSE](../LICENSE). El icono de arriba: CC BY-SA 4.0 — consulta
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

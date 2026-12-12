@@ -56,8 +56,9 @@ Turki, Arab, Hindi, Thai, Indonesia, dan Vietnam. Alat ini mengikuti bahasa hala
 lainnya, alat ini tampil dalam bahasa Inggris. Nama zona waktu, tanggal, dan hari dibuat oleh browser dalam setiap
 bahasa. Tampilan terang atau gelap mengikuti pengaturan perangkat, atau mode gelap halaman bila halaman meneruskannya.
 
-Kode sumber di repositori ini berlisensi MIT. Ikon di bagian atas hanya ditampilkan sebagai gambaran: ikon itu
-tidak dicakup lisensi MIT dan tidak disertakan dalam hasil build dari repositori ini.
+Kode sumber di repositori ini berlisensi MIT. Ikon di bagian atas hanya ditampilkan sebagai gambaran: ikon itu tidak
+dicakup lisensi MIT, melainkan berlisensi CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
+dan tidak disertakan dalam hasil build dari repositori ini.
 
 ## Coba langsung
 
@@ -194,6 +195,7 @@ src/
 tests/          Vitest — semua format di atas, konversi yang melintasi pergantian waktu musim panas, katalog, daftar
 docs/           README ini
 index.html      halaman demo
+LICENSES/       lisensi ikon di bagian atas (CC BY-SA 4.0)
 ```
 
 Setiap katalog memiliki kunci dan placeholder yang sama dengan `en.ts`; pemeriksa tipe dan tes memastikan hal itu.
@@ -209,3 +211,8 @@ Semua format yang bisa dibaca ada di `tests/parse.test.ts`.
 - Browser menggambar kolom tanggal dan waktu, beserta pop-up-nya, dalam bahasanya sendiri, bukan bahasa halaman.
 - Nama zona waktu berbeda-beda di tiap browser. Jika browser tidak punya nama untuk suatu zona pada suatu tanggal, nama
   yang lebih pendek atau nama kotanya yang dipakai.
+
+## Lisensi
+
+MIT — lihat [LICENSE](../LICENSE). Ikon di bagian atas: CC BY-SA 4.0 — lihat
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

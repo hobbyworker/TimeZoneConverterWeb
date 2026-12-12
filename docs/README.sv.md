@@ -56,8 +56,9 @@ språket på sidan där det ligger. På alla andra språk visas det på engelska
 kommer från webbläsaren, på varje språk. Ljust eller mörkt följer enhetens inställning, eller sidans mörka läge när
 sidan skickar det vidare.
 
-Källkoden i det här repot är MIT-licensierad. Symbolen högst upp visas bara som exempel: den omfattas inte av
-MIT-licensen och finns inte med i det som byggs från det här repot.
+Källkoden i det här arkivet är MIT-licensierad. Ikonen högst upp visas som referens: den omfattas inte av
+MIT-licensen utan av CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), och byggen från det
+här arkivet innehåller den inte.
 
 ## Prova
 
@@ -189,6 +190,7 @@ src/
 tests/          Vitest – alla format ovan, omräkningar över övergångar till och från sommartid, katalogerna, listorna
 docs/           de här README-filerna
 index.html      demosidan
+LICENSES/       licensen för ikonen högst upp (CC BY-SA 4.0)
 ```
 
 Varje katalog har samma nycklar och platshållare som `en.ts`; typkontrollen och testerna ser till det. Alla format som
@@ -204,3 +206,7 @@ verktyget läser finns i `tests/parse.test.ts`.
 - Webbläsaren ritar fälten för datum och tid, och deras popup-fönster, på sitt eget språk i stället för sidans.
 - Tidszonernas namn varierar mellan webbläsare. När en webbläsare saknar namn för en tidszon vid ett visst datum
   används ett kortare namn eller staden.
+
+## Licens
+
+MIT – se [LICENSE](../LICENSE). Ikonen högst upp: CC BY-SA 4.0 – se [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

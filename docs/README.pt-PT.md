@@ -59,8 +59,9 @@ está. Em qualquer outro idioma, aparece em inglês. Os nomes dos fusos horário
 browser, em cada idioma. O modo claro ou escuro segue a definição do dispositivo, ou o modo escuro da página, se a
 página o transmitir.
 
-O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: não
-está abrangido pela licença MIT, e o que for compilado a partir deste repositório não o inclui.
+O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: não está
+abrangido pela licença MIT, mas pela CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), e as
+compilações deste repositório não o incluem.
 
 ## Experimentar
 
@@ -196,6 +197,7 @@ src/
 tests/          Vitest — todos os formatos acima, conversões nas mudanças da hora de verão, os catálogos, as listas
 docs/           estes READMEs
 index.html      a página de demonstração
+LICENSES/       a licença do ícone no topo (CC BY-SA 4.0)
 ```
 
 Todos os catálogos têm as mesmas chaves e os mesmos marcadores de posição que `en.ts`; o verificador de tipos e os
@@ -212,3 +214,8 @@ testes garantem-no. Todos os formatos que a ferramenta lê estão em `tests/pars
   página.
 - Os nomes dos fusos horários variam de browser para browser. Quando um browser não tem nome para um fuso numa
   data, é usado um nome mais curto ou a cidade.
+
+## Licença
+
+MIT — consulte [LICENSE](../LICENSE). O ícone no topo: CC BY-SA 4.0 — consulte
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

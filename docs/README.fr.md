@@ -59,8 +59,9 @@ l’accueille. Dans les autres langues, il s’affiche en anglais. Les noms des 
 jours de la semaine sont fournis par le navigateur dans chaque langue. Clair ou sombre, il suit le réglage de
 l’appareil, ou le mode sombre de la page quand celle-ci le lui transmet.
 
-Le code source de ce dépôt est sous licence MIT. L’icône en haut de la page n’est présentée qu’à titre
-d’illustration : elle n’est pas couverte par la licence MIT et n’est pas incluse dans les compilations issues de ce
+Le code source de ce dépôt est sous licence MIT. L’icône en haut de la page n’est présentée qu’à titre d’illustration :
+elle n’est pas couverte par la licence MIT mais par la licence CC BY-SA 4.0
+([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), et n’est pas incluse dans les compilations issues de ce
 dépôt.
 
 ## Essayer
@@ -202,6 +203,7 @@ src/
 tests/          Vitest – tous les formats ci-dessus, les conversions à travers les changements d’heure, les catalogues, les listes
 docs/           ces README
 index.html      la page de démo
+LICENSES/       la licence de l’icône en haut de la page (CC BY-SA 4.0)
 ```
 
 Chaque catalogue a les mêmes clés et les mêmes espaces réservés que `en.ts` ; le vérificateur de types et les tests
@@ -219,3 +221,8 @@ y veillent. Tous les formats que l’outil lit figurent dans `tests/parse.test.t
   plutôt que dans celle de la page.
 - Les noms des fuseaux horaires varient d’un navigateur à l’autre. Quand l’un d’eux n’a pas de nom pour un fuseau à
   une date donnée, l’outil prend un nom plus court ou la ville.
+
+## Licence
+
+MIT – voir [LICENSE](../LICENSE). L’icône en haut de la page : CC BY-SA 4.0 – voir
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

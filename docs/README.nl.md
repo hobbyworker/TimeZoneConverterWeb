@@ -56,8 +56,9 @@ staat. In alle andere talen verschijnt hij in het Engels. Namen van tijdzones, d
 zelf, in elke taal. Licht of donker volgt de instelling van het apparaat, of de donkere modus van de pagina als die
 hem doorgeeft.
 
-De broncode in deze repository valt onder de MIT-licentie. Het symbool bovenaan staat er alleen ter illustratie:
-het valt niet onder de MIT-licentie en zit niet in builds uit deze repository.
+De broncode in deze repository valt onder de MIT-licentie. Het pictogram bovenaan staat er ter illustratie: het valt
+niet onder de MIT-licentie maar onder CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), en
+het zit niet in builds uit deze repository.
 
 ## Uitproberen
 
@@ -194,6 +195,7 @@ src/
 tests/          Vitest – elk formaat hierboven, omrekeningen over de overgang naar en van zomertijd, de catalogi, de lijsten
 docs/           deze README's
 index.html      de demopagina
+LICENSES/       de licentie van het pictogram bovenaan (CC BY-SA 4.0)
 ```
 
 Elke catalogus heeft dezelfde sleutels en plaatshouders als `en.ts`; de typecontrole en de tests zorgen daarvoor.
@@ -209,3 +211,7 @@ Elk formaat dat de tool leest, staat in `tests/parse.test.ts`.
 - De browser tekent de datum- en tijdvelden, en hun pop-ups, in zijn eigen taal in plaats van die van de pagina.
 - Namen van tijdzones verschillen per browser. Heeft een browser voor een tijdzone op een bepaalde datum geen naam, dan
   wordt een kortere naam of de stad gebruikt.
+
+## Licentie
+
+MIT – zie [LICENSE](../LICENSE). Het pictogram bovenaan: CC BY-SA 4.0 – zie [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

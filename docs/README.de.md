@@ -60,7 +60,8 @@ oder dunkel richtet sich nach der Einstellung des Geräts oder nach dem Dunkelmo
 weitergibt.
 
 Der Quellcode in diesem Repository steht unter der MIT-Lizenz. Das Symbol ganz oben dient nur der Anschauung: Es
-fällt nicht unter die MIT-Lizenz und ist in Builds aus diesem Repository nicht enthalten.
+fällt nicht unter die MIT-Lizenz, sondern unter CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)),
+und Builds aus diesem Repository enthalten es nicht.
 
 ## Ausprobieren
 
@@ -200,6 +201,7 @@ src/
 tests/          Vitest – jedes Format oben, Umrechnungen über Zeitumstellungen hinweg, die Kataloge, die Listen
 docs/           diese READMEs
 index.html      die Demoseite
+LICENSES/       die Lizenz des Symbols ganz oben (CC BY-SA 4.0)
 ```
 
 Jeder Katalog hat dieselben Schlüssel und Platzhalter wie `en.ts`; dafür sorgen die Typprüfung und die Tests. Jedes
@@ -216,3 +218,8 @@ Format, das das Tool liest, steht in `tests/parse.test.ts`.
   Seite.
 - Zeitzonennamen unterscheiden sich von Browser zu Browser. Hat einer für eine Zeitzone an einem Datum keinen
   Namen, wird ein kürzerer Name oder die Stadt verwendet.
+
+## Lizenz
+
+MIT – siehe [LICENSE](../LICENSE). Das Symbol ganz oben: CC BY-SA 4.0 – siehe
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

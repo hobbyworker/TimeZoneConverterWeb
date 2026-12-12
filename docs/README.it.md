@@ -60,7 +60,9 @@ settimana li fornisce il browser in ciascuna lingua. Chiaro o scuro segue l’im
 modalità scura della pagina quando la pagina gliela passa.
 
 Il codice sorgente di questo repository è distribuito con licenza MIT. L’icona in alto è mostrata solo a titolo
-illustrativo: non è coperta dalla licenza MIT e non è inclusa nelle build ottenute da questo repository.
+illustrativo: non è coperta dalla licenza MIT ma dalla licenza CC BY-SA 4.0
+([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), e non è inclusa nelle build ottenute da questo
+repository.
 
 ## Provalo
 
@@ -199,6 +201,7 @@ src/
 tests/          Vitest – tutti i formati qui sopra, conversioni a cavallo dei cambi dell’ora legale, i cataloghi, gli elenchi
 docs/           questi README
 index.html      la pagina demo
+LICENSES/       la licenza dell’icona in alto (CC BY-SA 4.0)
 ```
 
 Ogni catalogo ha le stesse chiavi e gli stessi segnaposto di `en.ts`; il controllo dei tipi e i test lo
@@ -214,3 +217,8 @@ garantiscono. Tutti i formati che lo strumento legge sono in `tests/parse.test.t
 - Il browser disegna i campi di data e ora, e i loro pop-up, nella propria lingua anziché in quella della pagina.
 - I nomi dei fusi orari variano da browser a browser. Quando uno non ha un nome per un fuso in una certa data, si
   usa un nome più breve o la città.
+
+## Licenza
+
+MIT – vedi [LICENSE](../LICENSE). L’icona in alto: CC BY-SA 4.0 – vedi
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

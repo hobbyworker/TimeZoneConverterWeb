@@ -56,8 +56,9 @@ ngôn ngữ của trang chứa nó. Với các ngôn ngữ khác, công cụ hi�
 tuần do trình duyệt tạo ra theo từng ngôn ngữ. Giao diện sáng hay tối theo cài đặt của thiết bị, hoặc theo chế độ tối của
 trang khi trang truyền sang.
 
-Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ở đầu trang chỉ để minh họa: biểu tượng này không thuộc phạm
-vi giấy phép MIT và cũng không có trong các bản build từ kho này.
+Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ở đầu trang chỉ để minh họa: biểu tượng này không thuộc phạm vi
+giấy phép MIT mà được cấp phép CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), và không có
+trong các bản build từ kho này.
 
 ## Dùng thử
 
@@ -188,6 +189,7 @@ src/
 tests/          Vitest — mọi định dạng ở trên, chuyển đổi qua các lần đổi giờ mùa hè, các tệp ngôn ngữ, các danh sách
 docs/           các README này
 index.html      trang demo
+LICENSES/       giấy phép của biểu tượng ở đầu trang (CC BY-SA 4.0)
 ```
 
 Mọi tệp ngôn ngữ có cùng các khóa và placeholder như `en.ts`; trình kiểm tra kiểu và các bài kiểm thử bảo đảm điều đó.
@@ -204,3 +206,8 @@ Mọi định dạng mà công cụ đọc được đều có trong `tests/pars
   ngôn ngữ của trang.
 - Tên múi giờ khác nhau tùy trình duyệt. Khi trình duyệt không có tên cho một múi giờ vào một ngày nào đó, công cụ dùng
   tên ngắn hơn hoặc tên thành phố.
+
+## Giấy phép
+
+MIT — xem [LICENSE](../LICENSE). Biểu tượng ở đầu trang: CC BY-SA 4.0 — xem
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).

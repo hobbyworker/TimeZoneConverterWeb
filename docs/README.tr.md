@@ -56,8 +56,9 @@ Araç 22 dilde kullanılabilir: İngilizce, Korece, Japonca, Çince (Basitleşti
 izler; diğer dillerde İngilizce görünür. Saat dilimi adları, tarihler ve hafta günleri her dilde tarayıcıdan gelir.
 Açık ya da koyu görünüm cihazın ayarına uyar; sayfa kendi ayarını aktarırsa sayfanın koyu moduna uyar.
 
-Bu depodaki kaynak kod MIT lisanslıdır. En üstteki simge yalnızca tanıtım amacıyla gösterilir: MIT lisansının
-kapsamında değildir ve bu depodan yapılan derlemelere dahil edilmez.
+Bu depodaki kaynak kod MIT lisanslıdır. En üstteki simge tanıtım amacıyla gösterilir: MIT lisansıyla değil CC BY-SA 4.0
+ile lisanslanmıştır ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)) ve bu depodan yapılan derlemelerde
+bulunmaz.
 
 ## Deneyin
 
@@ -194,6 +195,7 @@ src/
 tests/          Vitest: yukarıdaki tüm biçimler, yaz saati geçişlerini kapsayan dönüştürmeler, kataloglar, listeler
 docs/           bu README dosyaları
 index.html      demo sayfası
+LICENSES/       en üstteki simgenin lisansı (CC BY-SA 4.0)
 ```
 
 Her katalog, `en.ts` ile aynı anahtarlara ve yer tutuculara sahiptir; bunu tür denetleyicisi ve testler
@@ -209,3 +211,7 @@ sağlar. Aracın okuduğu tüm biçimler `tests/parse.test.ts` dosyasındadır.
 - Tarayıcı, tarih ve saat alanlarını ve bunların açılır pencerelerini sayfanın değil kendi dilinde çizer.
 - Saat dilimi adları tarayıcıdan tarayıcıya değişir. Bir tarayıcıda bir saat diliminin o tarihteki adı yoksa daha
   kısa bir ad ya da şehir adı kullanılır.
+
+## Lisans
+
+MIT — [LICENSE](../LICENSE) dosyasına bakın. En üstteki simge: CC BY-SA 4.0 — [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt) dosyasına bakın.

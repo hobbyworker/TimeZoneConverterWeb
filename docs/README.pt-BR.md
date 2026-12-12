@@ -60,7 +60,8 @@ navegador, em cada idioma. O modo claro ou escuro segue a configuração do disp
 quando a página o repassa.
 
 O código-fonte deste repositório está sob a licença MIT. O ícone no topo é mostrado apenas como referência: ele não
-está coberto pela licença MIT, e o que for compilado a partir deste repositório não o inclui.
+está coberto pela licença MIT, mas pela CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)), e
+as compilações deste repositório não o incluem.
 
 ## Experimente
 
@@ -196,6 +197,7 @@ src/
 tests/          Vitest — todos os formatos acima, conversões nas mudanças de horário de verão, os catálogos, as listas
 docs/           estes READMEs
 index.html      a página de demonstração
+LICENSES/       a licença do ícone no topo (CC BY-SA 4.0)
 ```
 
 Todos os catálogos têm as mesmas chaves e os mesmos placeholders que `en.ts`; o verificador de tipos e os testes
@@ -211,3 +213,8 @@ garantem isso. Todos os formatos que a ferramenta lê estão em `tests/parse.tes
 - O navegador desenha os campos de data e horário, e os pop-ups deles, no próprio idioma, e não no da página.
 - Os nomes dos fusos horários variam de navegador para navegador. Quando um navegador não tem nome para um fuso em
   uma data, é usado um nome mais curto ou a cidade.
+
+## Licença
+
+MIT — veja [LICENSE](../LICENSE). O ícone no topo: CC BY-SA 4.0 — veja
+[LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).
