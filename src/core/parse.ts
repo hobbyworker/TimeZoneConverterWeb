@@ -1,3 +1,5 @@
+import { isCjk, toEnglishForm } from './languages';
+import { findZoneNames } from './zone-names';
 import { offsetZone, zoneByLabel, zoneByLongName, zoneByRegionWord, type Zone } from './zones';
 
 export interface ClockTime {
@@ -71,14 +73,17 @@ const TIME_WORD = /\b(noon|midnight)\b/i;
 const LABEL_AFTER = /^\s?\(?([A-Za-z]{1,5})\b/;
 /** After a time and a space: " +0900", " -08:00", " (+09:00)". Without the space it could be a range, 18:00-19:00. */
 const OFFSET_AFTER = /^\s\(?([+-])(\d{2}):?(\d{2})\b/;
-const REGION_AFTER = /^\s?(pacific|mountain|central|eastern)\b/i;
+/** Right before a time: "TSI 20:00", "PT 12월 15일 오전 10시" (the date is "Dec 15," by now). */
+const LABEL_BEFORE = /\b([A-Z]{2,5})\s(?:[A-Z][a-z]{2} \d{1,2}(?:, \d{4})?, )?$/;
+const LABEL_OF_NEXT = /^\s?\([A-Za-z]{1,5}\s?[^\s)/,]/;
+const REGION_AFTER = /^\s?(pacific|mountain|central|eastern)\b(?!\s(?:europe|africa|indonesia|australia))/i;
 const LABEL_ANYWHERE = /\b[A-Z]{2,5}\b/g;
 
 const DATE_ISO = /\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b/;
 const DATE_MONTH_DAY = new RegExp(`\\b${MONTH}\\.?\\s?(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s(\\d{4})\\b)?`, 'i');
 const DATE_DAY_MONTH = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s(?:of\\s)?${MONTH}\\b\\.?(?:,?\\s(\\d{4})\\b)?`, 'i');
-/** 12/15/2026, read month first as in the US unless the first number can't be a month. Without a year, "24/7" would be a date. */
-const DATE_SLASH = /\b(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})\b/;
+/** 12/15/2026 and 12-15-2026, month first unless the first number can't be a month (languages.ts has read the ones written day first). Without a year, "24/7" would be a date. */
+const DATE_SLASH = /\b(\d{1,2})(?:\/(\d{1,2})\/(\d{4}|\d{2})|-(\d{1,2})-(\d{4}))\b/;
 /** 15.12.2026, day first. */
 const DATE_DOTS = /\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/;
 
@@ -133,6 +138,19 @@ function findTime(text: string): FoundTime | undefined {
   return found.sort((a, b) => a.start - b.start || b.end - a.end)[0];
 }
 
+/**
+ * The zone named in a language other than English that belongs to the time. Korean, Japanese, Chinese and Hindi name it
+ * before the time ("한국시간 26일 오전 3시(미 동부시간 25일 오후 1시)"); elsewhere the nearer one, before or after.
+ */
+function findNamedZone(text: string, time: FoundTime): Zone | undefined {
+  const names = findZoneNames(text);
+  const before = names.filter((name) => name.end <= time.start).pop();
+  const after = names.find((name) => name.start >= time.end);
+  if (!before || !after) return (before ?? after)?.zone;
+  if (isCjk(text) || /\p{Script=Devanagari}/u.test(text)) return before.zone;
+  return time.start - before.end < after.start - time.end ? before.zone : after.zone;
+}
+
 function findZone(text: string, time: FoundTime): { zone: Zone; named?: true } | undefined {
   const after = text.slice(time.end);
   const offset = OFFSET_AFTER.exec(after);
@@ -143,9 +161,16 @@ function findZone(text: string, time: FoundTime): { zone: Zone; named?: true } |
   // Small letters count only after am or pm ("10am pst"): after a 24-hour time, "ist" and "est" are German and French words.
   const label = LABEL_AFTER.exec(after);
   const adjacent = label && (time.meridiem || label[1] === label[1].toUpperCase()) ? zoneByLabel(label[1]) : undefined;
-  if (adjacent) return { zone: adjacent };
+  // "미 동부시간 오후 1시(KST 오전 3시)": in brackets with more after it, the label is of the next time.
+  const next = adjacent && isCjk(text) && LABEL_OF_NEXT.test(after);
+  if (adjacent && !next) return { zone: adjacent };
   const long = zoneByLongName(text);
   if (long) return { zone: long, named: true };
+  const before = LABEL_BEFORE.exec(text.slice(0, time.start));
+  const leading = before && zoneByLabel(before[1]);
+  if (leading) return { zone: leading };
+  const named = findNamedZone(text, time);
+  if (named) return { zone: named, named: true };
   const region = REGION_AFTER.exec(after);
   const regional = region && zoneByRegionWord(region[1]);
   if (regional) return { zone: regional, named: true };
@@ -164,7 +189,7 @@ function findZone(text: string, time: FoundTime): { zone: Zone; named?: true } |
 
 /** A zone in a text without a time, which has nothing to be near: written out in full, or the first label in capitals. */
 function findZoneAlone(text: string): { zone: Zone; named?: true } | undefined {
-  const long = zoneByLongName(text);
+  const long = zoneByLongName(text) ?? findZoneNames(text)[0]?.zone;
   if (long) return { zone: long, named: true };
   for (const match of text.matchAll(LABEL_ANYWHERE)) {
     const zone = zoneByLabel(match[0]);
@@ -201,8 +226,8 @@ function findDate(text: string): CalendarDate | undefined {
   if (dayMonth) candidates.push({ year: realYear(dayMonth[3]), month: monthNumber(dayMonth[2]), day: Number(dayMonth[1]) });
   const slash = DATE_SLASH.exec(text);
   if (slash) {
-    const [a, b] = [Number(slash[1]), Number(slash[2])];
-    const year = slash[3].length === 2 ? 2000 + Number(slash[3]) : Number(slash[3]);
+    const [a, b] = [Number(slash[1]), Number(slash[2] ?? slash[4])];
+    const year = Number(slash[3] ?? slash[5]) + (slash[3]?.length === 2 ? 2000 : 0);
     candidates.push(a > 12 ? { year, month: b, day: a } : { year, month: a, day: b });
   }
   const dots = DATE_DOTS.exec(text);
@@ -212,10 +237,14 @@ function findDate(text: string): CalendarDate | undefined {
 
 /**
  * Reads a time written for another part of the world, as an announcement or an article gives it:
- * "Dec 15, 10:00 AM PST", "Tuesday, Dec. 15 at 10 a.m. PT", "3 PM ET", "18:00 UTC+9", "2026-12-15T18:00:00Z".
+ * "Dec 15, 10:00 AM PST", "Tuesday, Dec. 15 at 10 a.m. PT", "3 PM ET", "18:00 UTC+9", "2026-12-15T18:00:00Z". In the
+ * other languages of the tool too (languages.ts): "12월 15일 오전 10:00 PT", "15 décembre à 16h59, heure de Paris".
+ *
+ * `language` is the reader's ("de", "pt-BR"). It decides only what 05/12/2026 is when the text doesn't tell: 5 December
+ * where the day comes first, May 12 without a language and in an American text (am or pm, or a US zone).
  */
-export function parseWrittenTime(input: string): ParseResult {
-  let text = normalize(input);
+export function parseWrittenTime(input: string, language?: string): ParseResult {
+  let text = toEnglishForm(normalize(input), language);
 
   const iso = ISO.exec(text);
   if (iso) {
@@ -239,6 +268,12 @@ export function parseWrittenTime(input: string): ParseResult {
     found ??= findZoneAlone(text);
     const date = findDate(text);
     return { ok: false, error: 'no-time', ...(date ? { date } : {}), ...found };
+  }
+  // "10 AM PT / 3 AM UTC+9": the offset is of the second time when the first has a zone of its own before that one.
+  if (offset && time.end <= offset.index) {
+    const next = findTime(text.slice(time.end, offset.index));
+    const own = next && findZone(text.slice(time.start, time.end + next.start), { ...time, start: 0, end: time.end - time.start });
+    if (own) found = own;
   }
   found ??= findZone(text, time);
   const date = findDate(blank(text, time.start, time.end));

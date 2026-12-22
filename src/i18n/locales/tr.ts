@@ -28,7 +28,7 @@ const tr: Messages = {
   previousDay: 'Önceki gün',
   daylightSaving: 'Yaz saati',
 
-  assumedToday: 'Metinde tarih olmadığından oradaki bugünün tarihi kullanıldı.',
+  assumedToday: 'Metinde tarih bulunamadığından oradaki bugünün tarihi kullanıldı.',
   zoneFromList: 'Metinde saat dilimi olmadığından listede seçilen saat dilimi kullanıldı.',
   outOfSeason: '{label} bu tarihte orada kullanılmadığından o günün yerel saati kullanıldı.',
   otherPlaces: '{label} kısaltması başka yerlerde de kullanılır.',

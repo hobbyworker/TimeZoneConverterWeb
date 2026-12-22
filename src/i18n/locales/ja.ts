@@ -28,7 +28,7 @@ const ja: Messages = {
   previousDay: '前日',
   daylightSaving: '夏時間',
 
-  assumedToday: '日付が書かれていないため、現地の今日の日付で計算しました。',
+  assumedToday: 'テキストに日付が見つからないため、現地の今日の日付で計算しました。',
   zoneFromList: 'テキストにタイムゾーンがないため、リストで選んだタイムゾーンで計算しました。',
   outOfSeason: '{label} はこの日付には現地で使われていないため、その日の現地時刻で計算しました。',
   otherPlaces: '{label} はほかの地域でも使われる略称です。',

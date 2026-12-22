@@ -27,7 +27,7 @@ const en = {
   previousDay: 'Previous day',
   daylightSaving: 'Daylight saving',
 
-  assumedToday: "The text has no date, so today's date there was used.",
+  assumedToday: "No date found in the text, so today's date there was used.",
   zoneFromList: 'The text has no time zone, so the one chosen in the list was used.',
   outOfSeason: "{label} isn't in use there on this date, so the local time there on that day was used.",
   otherPlaces: '{label} is also used in other places.',

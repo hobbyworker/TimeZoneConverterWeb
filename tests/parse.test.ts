@@ -44,6 +44,13 @@ describe('times as articles write them', () => {
     ['10 a.m. Pacific Time', '- 10:00 PT'],
     ['10:00 Central European Time', '- 10:00 CET'],
     ['7 PM Eastern Standard Time, January 5', '????-01-05 19:00 EST'],
+    ['8 PM Australian Eastern Standard Time', '- 20:00 AEST'],
+    ['8 PM Australian Eastern Time', '- 20:00 AET'],
+    ['8 PM Australian Central Daylight Time', '- 20:00 ACDT'],
+    ['8 PM Central European Standard Time', '- 20:00 CET'],
+    ['8 PM Eastern European Standard Time', '- 20:00 EET'],
+    ['8 PM Central Africa Time', '- 20:00 CAT'],
+    ['8 PM Eastern Indonesia Time', '- 20:00 WIT'],
   ])('%s → %s', (text, expected) => {
     expect(summary(text)).toBe(expected);
   });
@@ -70,6 +77,18 @@ describe('offsets', () => {
     expect(summary(text)).toBe(expected);
     expect(read(text).zone.offset).toBe(offset);
     expect(read(text).zone.iana).toBeUndefined();
+  });
+
+  it.each([
+    ['10 AM PT / 3 AM UTC+9', '- 10:00 PT'],
+    ['Dec 15, 10 AM PST (Dec 16, 3 AM UTC+9)', '????-12-15 10:00 PST'],
+    ['10 AM Pacific, 7 PM GMT+1', '- 10:00 PT'],
+    ['10 AM UTC-8 / 3 AM UTC+9', '- 10:00 UTC−8'],
+    ['10 a.m. BST (UTC+1)', '- 10:00 UTC+1'],
+    ['10 AM - 11 AM UTC+9', '- 10:00 UTC+9'],
+    ['ET listings: 10:00 to 11:00 UTC+9', '- 10:00 UTC+9'],
+  ])('belong to the time they are written with: %s → %s', (text, expected) => {
+    expect(summary(text)).toBe(expected);
   });
 
   it('reads ISO 8601 in one piece', () => {

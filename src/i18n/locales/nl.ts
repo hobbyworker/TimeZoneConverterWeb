@@ -28,7 +28,7 @@ const nl: Messages = {
   previousDay: 'Vorige dag',
   daylightSaving: 'Zomertijd',
 
-  assumedToday: 'De tekst bevat geen datum, dus is de datum van vandaag ter plaatse gebruikt.',
+  assumedToday: 'Geen datum gevonden in de tekst, dus is de datum van vandaag ter plaatse gebruikt.',
   zoneFromList: 'De tekst bevat geen tijdzone, dus is de tijdzone uit de lijst gebruikt.',
   outOfSeason: '{label} geldt daar niet op deze datum, dus is de lokale tijd van die dag gebruikt.',
   otherPlaces: '{label} wordt ook op andere plaatsen gebruikt.',

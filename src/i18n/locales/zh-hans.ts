@@ -28,7 +28,7 @@ const zhHans: Messages = {
   previousDay: '前一天',
   daylightSaving: '夏令时',
 
-  assumedToday: '文中没有日期，因此按当地今天的日期计算。',
+  assumedToday: '文中未找到日期，因此按当地今天的日期计算。',
   zoneFromList: '文中没有时区，因此按列表中选择的时区计算。',
   outOfSeason: '当地在这个日期不使用 {label}，因此按当天的当地时间计算。',
   otherPlaces: '{label} 这个缩写在其他地方也有使用。',

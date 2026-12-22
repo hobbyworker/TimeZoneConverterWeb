@@ -32,12 +32,14 @@ peticiones.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | nombres de meses en inglés, con o sin año |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | el día primero, fechas con puntos y con el año primero |
 | `12/15/2026 10:00 AM PST` | el mes primero, como en EE. UU.; el día primero cuando el primer número es mayor que 12 |
+| `05/12/2026 18:00 CET` | solo números y ninguna otra pista: en el orden del idioma de la página, 5 de diciembre en alemán y 12 de mayo en inglés |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | fechas, horas y nombres de zonas horarias en los 22 idiomas de la herramienta |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | una hora sin fecha: hoy en esa zona horaria |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | desfases respecto a UTC e ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | nombres de zonas horarias escritos completos |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | el inicio de un intervalo, la primera de dos horas |
 
-Conoce 58 abreviaturas —UTC y GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST y las
+Conoce 71 abreviaturas —UTC y GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST y las
 demás— y deduce el horario de verano a partir de la fecha. Dos casos se resuelven de una forma fija, que se indica
 en pantalla, y se pueden leer de otra forma con un toque:
 
@@ -183,6 +185,10 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` recibe como segundo argumento opcional el idioma de quien lee. Solo decide las fechas escritas
+únicamente con números: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` da el 5 de diciembre y, sin idioma, el 12 de
+mayo.
+
 `readings()` da todas las formas de leer una zona horaria (la habitual, tal como está escrita, otros lugares),
 `otherMeanings()` los otros lugares a los que puede referirse una abreviatura, e `isDaylightSaving()` si una zona
 está en horario de verano en un momento dado. Todas las funciones reciben «ahora» como argumento y nunca leen por
@@ -204,15 +210,15 @@ LICENSES/       la licencia del icono de arriba (CC BY-SA 4.0)
 ```
 
 Todos los catálogos tienen las mismas claves y marcadores de posición que `en.ts`; el verificador de tipos y las
-pruebas se encargan de comprobarlo. Todos los formatos que lee están en `tests/parse.test.ts`.
+pruebas se encargan de comprobarlo. Todos los formatos que lee están en `tests/parse.test.ts` y `tests/languages.test.ts`.
 
 ## Limitaciones
 
-- Solo se leen fechas en inglés. «12月15日», «15 décembre» y similares no, ni tampoco los nombres de ciudades («Seoul
-  time»), palabras como «tomorrow» ni las horas en formato de 24 horas sin dos puntos («1800»).
+- No se leen los nombres de ciudades en inglés («Seoul time»), palabras como «tomorrow», un día sin su mes («the 25th
+  at 10 AM») ni las horas en formato de 24 horas sin dos puntos («1800»).
 - Las abreviaturas en minúscula solo se leen justo después de am o pm («10am pst»): después de una hora en formato
   de 24 horas, «ist» y «est» suelen ser palabras alemanas o francesas.
-- `12/15` sin año no se lee como fecha, así que «24/7» tampoco.
+- En un texto en inglés, `12/15` sin año no se lee como fecha, así que «24/7» tampoco.
 - El navegador dibuja los campos de fecha y hora, y sus ventanas emergentes, en su propio idioma, no en el de la
   página.
 - Los nombres de las zonas horarias varían de un navegador a otro. Cuando uno no tiene nombre para una zona en una

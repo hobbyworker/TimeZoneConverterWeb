@@ -1,6 +1,6 @@
 {
   "name": "time-zone-converter-web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A web component that reads a time written for another time zone, as an overseas article or announcement writes it, and shows it in your own.",
   "license": "MIT",
   "author": "hobbyworker",

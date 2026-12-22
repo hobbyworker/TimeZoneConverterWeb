@@ -28,7 +28,7 @@ const id: Messages = {
   previousDay: 'Hari sebelumnya',
   daylightSaving: 'Waktu musim panas',
 
-  assumedToday: 'Teks tidak mencantumkan tanggal, jadi tanggal hari ini di sana yang dipakai.',
+  assumedToday: 'Tanggal tidak ditemukan di teks, jadi tanggal hari ini di sana yang dipakai.',
   zoneFromList: 'Teks tidak mencantumkan zona waktu, jadi zona yang dipilih di daftar yang dipakai.',
   outOfSeason: '{label} tidak berlaku di sana pada tanggal ini, jadi waktu setempat pada hari itu yang dipakai.',
   otherPlaces: '{label} juga dipakai di tempat lain.',

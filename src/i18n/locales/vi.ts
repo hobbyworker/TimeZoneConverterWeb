@@ -28,7 +28,7 @@ const vi: Messages = {
   previousDay: 'Ngày hôm trước',
   daylightSaving: 'Giờ mùa hè',
 
-  assumedToday: 'Văn bản không có ngày nên đã dùng ngày hôm nay tại nơi đó.',
+  assumedToday: 'Không tìm thấy ngày trong văn bản nên đã dùng ngày hôm nay tại nơi đó.',
   zoneFromList: 'Văn bản không có múi giờ nên đã dùng múi giờ chọn trong danh sách.',
   outOfSeason: 'Nơi đó không dùng {label} vào ngày này nên đã dùng giờ địa phương của ngày hôm đó.',
   otherPlaces: '{label} cũng được dùng ở nơi khác.',

@@ -32,12 +32,14 @@ richiesta.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | nomi dei mesi in inglese, con o senza anno |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | giorno per primo, date con i punti e con l’anno per primo |
 | `12/15/2026 10:00 AM PST` | mese per primo, come negli USA; giorno per primo quando il primo numero supera 12 |
+| `05/12/2026 18:00 CET` | solo numeri e nessun altro indizio: nell’ordine della lingua della pagina – 5 dicembre in tedesco, 12 maggio in inglese |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | date, orari e nomi dei fusi orari in tutte le 22 lingue dello strumento |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | un orario senza data: oggi in quel fuso orario |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | offset UTC e ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | nomi dei fusi orari scritti per esteso |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | l’inizio di un intervallo, il primo di due orari |
 
-Conosce 58 abbreviazioni – UTC e GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST e le
+Conosce 71 abbreviazioni – UTC e GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST e le
 altre – e ricava l’ora legale dalla data. Due casi vengono risolti in un modo preciso, segnalato sullo schermo, e
 con un tocco si possono leggere in un altro modo:
 
@@ -184,6 +186,9 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` accetta come secondo argomento facoltativo la lingua di chi legge. Serve solo per le date scritte
+con soli numeri: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` dà il 5 dicembre e, senza lingua, il 12 maggio.
+
 `readings()` dà tutti i modi di leggere un fuso orario (quello consueto, come scritto, altri luoghi),
 `otherMeanings()` gli altri luoghi che un’abbreviazione può indicare, e `isDaylightSaving()` se in un fuso è in
 vigore l’ora legale in un dato momento. Ogni funzione riceve “adesso” come argomento e non legge mai da sola
@@ -205,15 +210,15 @@ LICENSES/       la licenza dell’icona in alto (CC BY-SA 4.0)
 ```
 
 Ogni catalogo ha le stesse chiavi e gli stessi segnaposto di `en.ts`; il controllo dei tipi e i test lo
-garantiscono. Tutti i formati che lo strumento legge sono in `tests/parse.test.ts`.
+garantiscono. Tutti i formati che lo strumento legge sono in `tests/parse.test.ts` e `tests/languages.test.ts`.
 
 ## Limiti
 
-- Vengono lette solo le date in inglese. “12月15日”, “15 décembre” e simili no, e nemmeno i nomi di città (“Seoul
-  time”), parole come “tomorrow” o gli orari a 24 ore senza i due punti (“1800”).
+- Non vengono letti i nomi di città in inglese (“Seoul time”), parole come “tomorrow”, un giorno senza il mese (“the
+  25th at 10 AM”) e gli orari a 24 ore senza i due punti (“1800”).
 - Le abbreviazioni in minuscolo vengono lette solo subito dopo am o pm (“10am pst”): dopo un orario a 24 ore, “ist”
   ed “est” sono spesso parole tedesche o francesi.
-- `12/15` senza anno non viene letto come data, quindi nemmeno “24/7”.
+- In un testo inglese, `12/15` senza anno non viene letto come data, quindi nemmeno “24/7”.
 - Il browser disegna i campi di data e ora, e i loro pop-up, nella propria lingua anziché in quella della pagina.
 - I nomi dei fusi orari variano da browser a browser. Quando uno non ha un nome per un fuso in una certa data, si
   usa un nome più breve o la città.

@@ -1,7 +1,7 @@
 /**
  * Texts to try, under the text field: one of each kind the tool reads — a date and a label, a sentence with two times,
- * a label with other meanings, a time alone, ISO 8601 — and one without a zone, to show what happens then. English,
- * as the tool reads only English dates.
+ * a label with other meanings, a time alone, ISO 8601 — and one without a zone, to show what happens then. English in
+ * every language of the tool, as the texts from abroad mostly are.
  */
 export const EXAMPLES: readonly string[] = [
   'Dec 15, 10:00 AM PST',

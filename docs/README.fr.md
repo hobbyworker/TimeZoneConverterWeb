@@ -32,12 +32,14 @@ pas de serveur, pas de bibliothèque de fuseaux horaires, pas de requêtes.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | noms de mois en anglais, avec ou sans l’année |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | jour en premier, dates avec des points et dates commençant par l’année |
 | `12/15/2026 10:00 AM PST` | mois en premier, comme aux États-Unis ; jour en premier quand le premier nombre dépasse 12 |
+| `05/12/2026 18:00 CET` | des chiffres seuls, sans autre indice : dans l’ordre de la langue de la page – 5 décembre en allemand, 12 mai en anglais |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | dates, heures et noms de fuseaux horaires dans les 22 langues de l’outil |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | une heure sans date : aujourd’hui dans ce fuseau horaire |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | décalages UTC et ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | noms de fuseaux horaires écrits en toutes lettres |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | le début d’une plage horaire, la première de deux heures |
 
-L’outil connaît 58 abréviations – UTC et GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST
+L’outil connaît 71 abréviations – UTC et GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST
 et les autres – et déduit l’heure d’été de la date. Deux cas sont tranchés d’une seule façon, signalée à l’écran,
 et peuvent être interprétés autrement en un clic :
 
@@ -186,6 +188,10 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` accepte en second argument, facultatif, la langue de la personne qui lit. Elle ne sert qu’aux
+dates écrites uniquement en chiffres : `parseWrittenTime('05/12/2026 18:00 CET', 'de')` donne le 5 décembre et, sans
+langue, le 12 mai.
+
 `readings()` donne toutes les façons d’interpréter un fuseau horaire (l’habituelle, telle qu’écrite, d’autres
 lieux), `otherMeanings()` les autres lieux que désigne une abréviation, et `isDaylightSaving()` si un fuseau est à
 l’heure d’été à un moment donné. Chaque fonction reçoit « maintenant » en argument et ne lit jamais d’elle-même
@@ -207,16 +213,15 @@ LICENSES/       la licence de l’icône en haut de la page (CC BY-SA 4.0)
 ```
 
 Chaque catalogue a les mêmes clés et les mêmes espaces réservés que `en.ts` ; le vérificateur de types et les tests
-y veillent. Tous les formats que l’outil lit figurent dans `tests/parse.test.ts`.
+y veillent. Tous les formats que l’outil lit figurent dans `tests/parse.test.ts` et `tests/languages.test.ts`.
 
 ## Limites
 
-- Seules les dates en anglais sont lues. « 12月15日 », « 15 décembre » et autres ne le sont pas, pas plus que les
-  noms de villes (« Seoul time »), les mots comme « tomorrow » ou les heures sur 24 heures sans deux-points
-  (« 1800 »).
+- Ne sont pas lus : les noms de villes en anglais (« Seoul time »), les mots comme « tomorrow », un jour sans son mois
+  (« the 25th at 10 AM ») et les heures sur 24 heures sans deux-points (« 1800 »).
 - Les abréviations en minuscules ne sont lues que juste après am ou pm (« 10am pst ») : après une heure sur 24
   heures, « ist » et « est » sont souvent des mots allemands ou français.
-- `12/15` sans année n’est pas lu comme une date, donc « 24/7 » non plus.
+- Dans un texte en anglais, `12/15` sans année n’est pas lu comme une date, donc « 24/7 » non plus.
 - Le navigateur dessine les champs de date et d’heure, et leurs fenêtres contextuelles, dans sa propre langue
   plutôt que dans celle de la page.
 - Les noms des fuseaux horaires varient d’un navigateur à l’autre. Quand l’un d’eux n’a pas de nom pour un fuseau à

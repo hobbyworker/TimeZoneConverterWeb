@@ -110,6 +110,24 @@ const BY_LABEL = new Map<string, Zone>(ROWS.map((row): [string, Zone] => [row[0]
 /** ISO 8601's Z, as in 18:00Z, is UTC. */
 BY_LABEL.set('Z', BY_LABEL.get('UTC')!);
 
+/** Labels of other languages, read but not offered in a list: German, French in Canada, Turkish, and Indonesia's other two. */
+const LOCAL_ROWS: readonly Row[] = [
+  ['MEZ', 'Europe/Berlin', 60],
+  ['MESZ', 'Europe/Berlin', 120],
+  ['WEZ', 'Europe/Lisbon', 0],
+  ['WESZ', 'Europe/Lisbon', 60],
+  ['OEZ', 'Europe/Athens', 120],
+  ['OESZ', 'Europe/Athens', 180],
+  ['HNE', 'America/New_York', -300],
+  ['HAE', 'America/New_York', -240],
+  ['HNP', 'America/Los_Angeles', -480],
+  ['HAP', 'America/Los_Angeles', -420],
+  ['TSI', 'Europe/Istanbul', 180],
+  ['WITA', 'Asia/Makassar', 480],
+  ['WIT', 'Asia/Jayapura', 540],
+];
+for (const row of LOCAL_ROWS) BY_LABEL.set(row[0], zoneOf(row));
+
 /** Every label the tool knows, for tests and documentation. */
 export const ZONE_LABELS: readonly string[] = ROWS.map(([label]) => label);
 
@@ -151,18 +169,30 @@ export function otherMeanings(label: string): readonly Zone[] {
 /** Names written out in full, matched in any letter case. The longer names come first. */
 const LONG_NAMES: readonly (readonly [RegExp, string])[] = [
   [/\bcentral european summer time\b/i, 'CEST'],
-  [/\bcentral european time\b/i, 'CET'],
+  [/\bcentral european (?:standard )?time\b/i, 'CET'],
   [/\beastern european summer time\b/i, 'EEST'],
-  [/\beastern european time\b/i, 'EET'],
+  [/\beastern european (?:standard )?time\b/i, 'EET'],
+  [/\b(?:australian eastern|eastern australian?) standard time\b/i, 'AEST'],
+  [/\b(?:australian eastern|eastern australian?) (?:daylight|summer) time\b/i, 'AEDT'],
+  [/\b(?:australian eastern|eastern australian?) time\b/i, 'AET'],
+  [/\b(?:australian central|central australian?) (?:daylight|summer) time\b/i, 'ACDT'],
+  [/\b(?:australian central|central australian?) (?:standard )?time\b/i, 'ACST'],
+  [/\b(?:australian western|western australian?) (?:standard )?time\b/i, 'AWST'],
+  [/\bcentral africa(?:n)? time\b/i, 'CAT'],
+  [/\beast(?:ern)? africa(?:n)? time\b/i, 'EAT'],
+  [/\bwest(?:ern)? africa(?:n)? time\b/i, 'WAT'],
+  [/\bwest(?:ern)? indonesian? time\b/i, 'WIB'],
+  [/\bcentral indonesian? time\b/i, 'WITA'],
+  [/\beast(?:ern)? indonesian? time\b/i, 'WIT'],
   [/\bbritish summer time\b/i, 'BST'],
   [/\bgreenwich mean time\b/i, 'GMT'],
   [/\bcoordinated universal time\b/i, 'UTC'],
   [/\bjapan standard time\b/i, 'JST'],
   [/\bkorean? standard time\b/i, 'KST'],
   [/\bindian? standard time\b/i, 'IST'],
-  [/\bpacific standard time\b/i, 'PST'],
-  [/\bpacific daylight time\b/i, 'PDT'],
-  [/\bpacific time\b/i, 'PT'],
+  [/\b(?<!mexican )pacific standard time\b/i, 'PST'],
+  [/\b(?<!mexican )pacific daylight time\b/i, 'PDT'],
+  [/\b(?<!mexican )pacific time\b/i, 'PT'],
   [/\bmountain standard time\b/i, 'MST'],
   [/\bmountain daylight time\b/i, 'MDT'],
   [/\bmountain time\b/i, 'MT'],

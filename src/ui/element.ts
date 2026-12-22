@@ -535,7 +535,7 @@ export class TimeZoneConverterElement extends LitElement {
       this._gaps = {};
       return;
     }
-    const result = parseWrittenTime(trimmed);
+    const result = parseWrittenTime(trimmed, this.#page.locale);
     const parts: PartialTime = result.ok ? result.value : result;
     const zone = parts.zone ?? kept;
     this._entry = {

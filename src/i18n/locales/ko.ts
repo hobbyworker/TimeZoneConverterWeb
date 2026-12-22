@@ -28,7 +28,7 @@ const ko: Messages = {
   previousDay: '전날',
   daylightSaving: '서머타임',
 
-  assumedToday: '날짜가 적혀 있지 않아 그곳의 오늘 날짜로 계산했습니다.',
+  assumedToday: '글에서 날짜를 찾지 못해 그곳의 오늘 날짜로 계산했습니다.',
   zoneFromList: '글에 시간대가 없어 목록에서 고른 시간대로 계산했습니다.',
   outOfSeason: '{label} 표기는 이 날짜에 그곳에서 쓰지 않아, 그날의 현지 시간으로 계산했습니다.',
   otherPlaces: '{label} 약어는 다른 곳에서도 씁니다.',

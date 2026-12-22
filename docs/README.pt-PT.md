@@ -32,12 +32,14 @@ pedidos.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | nomes dos meses em inglês, com ou sem o ano |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | dia primeiro, datas com pontos e com o ano primeiro |
 | `12/15/2026 10:00 AM PST` | mês primeiro, como nos EUA; dia primeiro quando o primeiro número é superior a 12 |
+| `05/12/2026 18:00 CET` | só números e nenhuma outra pista: na ordem da língua da página — 5 de dezembro em alemão, 12 de maio em inglês |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | datas, horas e nomes de fusos horários nas 22 línguas da ferramenta |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | uma hora sem data: hoje nesse fuso horário |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | desvios em relação ao UTC e ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | nomes de fusos horários escritos por extenso |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | o início de um intervalo, a primeira de duas horas |
 
-Conhece 58 abreviaturas — UTC e GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST e as
+Conhece 71 abreviaturas — UTC e GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST e as
 restantes — e determina a hora de verão a partir da data. Dois casos são resolvidos de uma forma fixa, indicada no
 ecrã, e podem ser lidos de outra forma com um toque:
 
@@ -180,6 +182,9 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` recebe como segundo argumento opcional a língua de quem lê. Só decide as datas escritas apenas
+com números: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` dá 5 de dezembro e, sem língua, 12 de maio.
+
 `readings()` dá todas as formas de ler um fuso horário (a habitual, tal como escrita, outros lugares),
 `otherMeanings()` os outros lugares que uma abreviatura pode designar, e `isDaylightSaving()` se um fuso está na
 hora de verão num dado momento. Todas as funções recebem «agora» como argumento e nunca leem por si o relógio nem o
@@ -201,15 +206,15 @@ LICENSES/       a licença do ícone no topo (CC BY-SA 4.0)
 ```
 
 Todos os catálogos têm as mesmas chaves e os mesmos marcadores de posição que `en.ts`; o verificador de tipos e os
-testes garantem-no. Todos os formatos que a ferramenta lê estão em `tests/parse.test.ts`.
+testes garantem-no. Todos os formatos que a ferramenta lê estão em `tests/parse.test.ts` e `tests/languages.test.ts`.
 
 ## Limitações
 
-- Só são lidas datas em inglês. «12月15日», «15 décembre» e semelhantes não são, nem os nomes de cidades («Seoul
-  time»), palavras como «tomorrow» ou horas no formato de 24 horas sem dois pontos («1800»).
+- Não são lidos os nomes de cidades em inglês («Seoul time»), palavras como «tomorrow», um dia sem o mês («the 25th at
+  10 AM») nem horas no formato de 24 horas sem dois pontos («1800»).
 - As abreviaturas em minúsculas só são lidas logo a seguir a am ou pm («10am pst»): depois de uma hora no formato
   de 24 horas, «ist» e «est» são muitas vezes palavras alemãs ou francesas.
-- `12/15` sem ano não é lido como data, por isso «24/7» também não.
+- Num texto em inglês, `12/15` sem ano não é lido como data, por isso «24/7» também não.
 - O browser desenha os campos de data e hora, e as respetivas janelas pop-up, no seu próprio idioma e não no da
   página.
 - Os nomes dos fusos horários variam de browser para browser. Quando um browser não tem nome para um fuso numa

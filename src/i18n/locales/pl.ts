@@ -28,7 +28,7 @@ const pl: Messages = {
   previousDay: 'Poprzedni dzień',
   daylightSaving: 'Czas letni',
 
-  assumedToday: 'W tekście nie ma daty, więc przyjęto dzisiejszą datę w tamtym miejscu.',
+  assumedToday: 'Nie znaleziono daty w tekście, więc przyjęto dzisiejszą datę w tamtym miejscu.',
   zoneFromList: 'W tekście nie ma strefy czasowej, więc przyjęto strefę wybraną z listy.',
   outOfSeason: '{label} nie obowiązuje tam w tym dniu, więc przyjęto czas lokalny z tego dnia.',
   otherPlaces: 'Skrót {label} jest używany także w innych miejscach.',

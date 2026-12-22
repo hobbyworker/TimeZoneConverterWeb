@@ -32,12 +32,14 @@ Zeitzonen-Bibliothek, keine Anfragen.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | englische Monatsnamen, mit oder ohne Jahr |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | Tag zuerst, Datumsangaben mit Punkten und mit dem Jahr zuerst |
 | `12/15/2026 10:00 AM PST` | Monat zuerst wie in den USA; Tag zuerst, wenn die erste Zahl größer als 12 ist |
+| `05/12/2026 18:00 CET` | nur Zahlen und sonst kein Hinweis: in der Reihenfolge der Seitensprache – auf Deutsch 5. Dezember, auf Englisch 12. Mai |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | Datumsangaben, Uhrzeiten und Namen von Zeitzonen in allen 22 Sprachen des Tools |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | eine Uhrzeit ohne Datum: heute in dieser Zeitzone |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | UTC-Offsets und ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | ausgeschriebene Zeitzonennamen |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | der Beginn eines Zeitraums, die erste von zwei Uhrzeiten |
 
-Das Tool kennt 58 Abkürzungen – UTC und GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST
+Das Tool kennt 71 Abkürzungen – UTC und GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST
 und die übrigen – und ermittelt die Sommerzeit aus dem Datum. Zwei Fälle sind fest geregelt; das Tool sagt es auf
 dem Bildschirm, und mit einem Tippen lässt sich der Text anders lesen:
 
@@ -184,6 +186,10 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` nimmt als optionales zweites Argument die Sprache der Lesenden. Sie entscheidet nur über
+Datumsangaben aus reinen Zahlen: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` ergibt den 5. Dezember, ohne Sprache
+den 12. Mai.
+
 `readings()` liefert alle Lesarten einer Zeitzone (die übliche, wie angegeben, andere Orte), `otherMeanings()` die
 anderen Orte, für die eine Abkürzung steht, und `isDaylightSaving()`, ob in einer Zeitzone zu einem Zeitpunkt
 Sommerzeit gilt. Jede Funktion bekommt „jetzt“ als Argument und liest nie von sich aus die Uhr oder die Zeitzone
@@ -205,15 +211,15 @@ LICENSES/       die Lizenz des Symbols ganz oben (CC BY-SA 4.0)
 ```
 
 Jeder Katalog hat dieselben Schlüssel und Platzhalter wie `en.ts`; dafür sorgen die Typprüfung und die Tests. Jedes
-Format, das das Tool liest, steht in `tests/parse.test.ts`.
+Format, das das Tool liest, steht in `tests/parse.test.ts` und `tests/languages.test.ts`.
 
 ## Einschränkungen
 
-- Nur englische Datumsangaben werden gelesen. „12月15日“, „15 décembre“ und Ähnliches nicht, ebenso wenig Städtenamen
-  („Seoul time“), Wörter wie „tomorrow“ oder 24-Stunden-Uhrzeiten ohne Doppelpunkt („1800“).
+- Englische Städtenamen („Seoul time“), Wörter wie „tomorrow“, ein Tag ohne Monat („the 25th at 10 AM“) und
+  24-Stunden-Uhrzeiten ohne Doppelpunkt („1800“) werden nicht gelesen.
 - Kleingeschriebene Abkürzungen werden nur direkt nach am oder pm gelesen („10am pst“): Nach einer
   24-Stunden-Uhrzeit sind „ist“ und „est“ oft deutsche oder französische Wörter.
-- `12/15` ohne Jahr wird nicht als Datum gelesen, also auch „24/7“ nicht.
+- In einem englischen Text wird `12/15` ohne Jahr nicht als Datum gelesen, also auch „24/7“ nicht.
 - Die Datums- und Uhrzeitfelder und ihre Pop-ups zeichnet der Browser in seiner eigenen Sprache, nicht in der der
   Seite.
 - Zeitzonennamen unterscheiden sich von Browser zu Browser. Hat einer für eine Zeitzone an einem Datum keinen

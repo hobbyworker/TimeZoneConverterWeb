@@ -31,12 +31,14 @@ gebeurt in de browser, met de eigen `Intl` van de browser: geen server, geen tij
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | Engelse maandnamen, met of zonder jaartal |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | dag eerst, datums met punten en datums met het jaar vooraan |
 | `12/15/2026 10:00 AM PST` | maand eerst, zoals in de VS; dag eerst als het eerste getal groter is dan 12 |
+| `05/12/2026 18:00 CET` | alleen cijfers en verder geen aanwijzing: in de volgorde van de taal van de pagina – 5 december in het Duits, 12 mei in het Engels |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | datums, tijden en namen van tijdzones in alle 22 talen van de tool |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | een tijd zonder datum: vandaag in die tijdzone |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | UTC-offsets en ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | voluit geschreven namen van tijdzones |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | het begin van een bereik, de eerste van twee tijden |
 
-De tool kent 58 afkortingen – UTC en GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST en de
+De tool kent 71 afkortingen – UTC en GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST en de
 rest – en leidt de zomertijd af uit de datum. Twee gevallen worden op één manier beslist, op het scherm gemeld en kunnen
 met één tik anders worden gelezen:
 
@@ -178,6 +180,9 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` krijgt als optioneel tweede argument de taal van de lezer. Die bepaalt alleen datums die enkel
+uit cijfers bestaan: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` geeft 5 december, en zonder taal 12 mei.
+
 `readings()` geeft elke manier om een tijdzone te lezen (de gebruikelijke, zoals geschreven, andere plaatsen),
 `otherMeanings()` de andere plaatsen waar een afkorting voor staat, en `isDaylightSaving()` of een tijdzone op een
 bepaald moment zomertijd heeft. Elke functie krijgt ‘nu’ als argument en leest nooit zelf de klok of de tijdzone van
@@ -199,15 +204,15 @@ LICENSES/       de licentie van het pictogram bovenaan (CC BY-SA 4.0)
 ```
 
 Elke catalogus heeft dezelfde sleutels en plaatshouders als `en.ts`; de typecontrole en de tests zorgen daarvoor.
-Elk formaat dat de tool leest, staat in `tests/parse.test.ts`.
+Elk formaat dat de tool leest, staat in `tests/parse.test.ts` en `tests/languages.test.ts`.
 
 ## Beperkingen
 
-- Alleen Engelse datums worden gelezen. ‘12月15日’, ‘15 décembre’ en dergelijke niet, en ook geen plaatsnamen
-  (‘Seoul time’), woorden als ‘tomorrow’ of 24-uurstijden zonder dubbele punt (‘1800’).
+- Engelse plaatsnamen (‘Seoul time’), woorden als ‘tomorrow’, een dag zonder maand (‘the 25th at 10 AM’) en
+  24-uurstijden zonder dubbele punt (‘1800’) worden niet gelezen.
 - Afkortingen in kleine letters worden alleen direct na am of pm gelezen (‘10am pst’): na een 24-uurstijd zijn ‘ist’
   en ‘est’ vaak Duitse of Franse woorden.
-- `12/15` zonder jaartal wordt niet als datum gelezen, dus ‘24/7’ ook niet.
+- In een Engelse tekst wordt `12/15` zonder jaartal niet als datum gelezen, dus ‘24/7’ ook niet.
 - De browser tekent de datum- en tijdvelden, en hun pop-ups, in zijn eigen taal in plaats van die van de pagina.
 - Namen van tijdzones verschillen per browser. Heeft een browser voor een tijdzone op een bepaalde datum geen naam, dan
   wordt een kortere naam of de stad gebruikt.

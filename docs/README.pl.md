@@ -32,12 +32,14 @@ czasowych, bez żadnych żądań.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | angielskie nazwy miesięcy, z rokiem lub bez |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | najpierw dzień, daty z kropkami i daty zaczynające się od roku |
 | `12/15/2026 10:00 AM PST` | najpierw miesiąc, jak w USA; najpierw dzień, gdy pierwsza liczba jest większa niż 12 |
+| `05/12/2026 18:00 CET` | same liczby i żadnej innej wskazówki: w kolejności języka strony — po niemiecku 5 grudnia, po angielsku 12 maja |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | daty, godziny i nazwy stref czasowych we wszystkich 22 językach narzędzia |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | godzina bez daty: dzisiaj w tej strefie czasowej |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | przesunięcia względem UTC i ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | pełne nazwy stref czasowych |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | początek przedziału, pierwsza z dwóch godzin |
 
-Narzędzie zna 58 skrótów — UTC i GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST i inne —
+Narzędzie zna 71 skrótów — UTC i GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST i inne —
 i ustala czas letni na podstawie daty. Dwa przypadki rozstrzyga w określony sposób, informuje o tym na ekranie
 i pozwala jednym dotknięciem odczytać je inaczej:
 
@@ -178,6 +180,9 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` przyjmuje jako opcjonalny drugi argument język czytelnika. Rozstrzyga on tylko daty zapisane
+samymi liczbami: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` daje 5 grudnia, a bez języka 12 maja.
+
 `readings()` podaje wszystkie sposoby odczytania strefy czasowej (zwykły, dosłowny, inne miejsca), `otherMeanings()` —
 inne miejsca, które oznacza dany skrót, a `isDaylightSaving()` — czy w danej strefie w danym momencie obowiązuje czas
 letni. Każda funkcja przyjmuje „teraz” jako argument i nigdy sama nie odczytuje zegara ani strefy czasowej urządzenia.
@@ -198,15 +203,15 @@ LICENSES/       licencja ikony na górze (CC BY-SA 4.0)
 ```
 
 Każdy katalog ma te same klucze i symbole zastępcze co `en.ts`; pilnują tego kontrola typów i testy. Wszystkie
-odczytywane formaty są w `tests/parse.test.ts`.
+odczytywane formaty są w `tests/parse.test.ts` i `tests/languages.test.ts`.
 
 ## Ograniczenia
 
-- Odczytywane są tylko angielskie daty. „12月15日”, „15 décembre” i podobne nie są, tak samo jak nazwy miast
-  („Seoul time”), słowa w rodzaju „tomorrow” czy godziny w formacie 24-godzinnym bez dwukropka („1800”).
+- Nie są odczytywane angielskie nazwy miast („Seoul time”), słowa w rodzaju „tomorrow”, dzień bez miesiąca („the 25th
+  at 10 AM”) ani godziny w formacie 24-godzinnym bez dwukropka („1800”).
 - Skróty pisane małymi literami są odczytywane tylko tuż po am lub pm („10am pst”): po godzinie w formacie
   24-godzinnym „ist” i „est” to często niemieckie lub francuskie słowa.
-- `12/15` bez roku nie jest odczytywane jako data, więc „24/7” też nie.
+- W tekście angielskim `12/15` bez roku nie jest odczytywane jako data, więc „24/7” też nie.
 - Przeglądarka rysuje pola daty i godziny oraz ich okienka we własnym języku, a nie w języku strony.
 - Nazwy stref czasowych różnią się w zależności od przeglądarki. Gdy przeglądarka nie ma nazwy dla strefy w danym dniu,
   używana jest krótsza nazwa albo miasto.

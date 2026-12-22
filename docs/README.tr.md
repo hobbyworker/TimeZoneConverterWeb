@@ -32,12 +32,14 @@ herhangi bir istek yoktur.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | İngilizce ay adları, yıllı ya da yılsız |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | önce gün; noktalı tarihler ve yılla başlayan tarihler |
 | `12/15/2026 10:00 AM PST` | ABD’deki gibi önce ay; ilk sayı 12’den büyükse önce gün |
+| `05/12/2026 18:00 CET` | yalnızca rakamlar varsa ve sırayı belli eden başka bir şey yoksa sayfanın dilindeki sırayla: Almancada 5 Aralık, İngilizcede 12 Mayıs |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | aracın 22 dilinin tümünde yazılmış tarihler, saatler ve saat dilimi adları |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | tarihsiz bir saat: o saat dilimindeki bugün |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | UTC farkları ve ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | açık yazılmış saat dilimi adları |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | bir aralığın başlangıcı, iki saatten ilki |
 
-Araç 58 kısaltma bilir (UTC ve GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST ve
+Araç 71 kısaltma bilir (UTC ve GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST ve
 diğerleri) ve yaz saatini tarihe bakarak hesaplar. İki durum belirli bir şekilde çözülür, ekranda bildirilir ve tek
 dokunuşla farklı okunabilir:
 
@@ -178,6 +180,10 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()`, isteğe bağlı ikinci bağımsız değişken olarak okuyanın dilini alır. Bu dil yalnızca rakamlarla
+yazılmış tarihlerin sırasını belirler: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` 5 Aralık, dil verilmezse 12
+Mayıs okunur.
+
 `readings()` bir saat diliminin okunabileceği tüm yolları (alışılmış olanı, yazıldığı gibi olanı, başka yerleri),
 `otherMeanings()` bir kısaltmanın karşılık geldiği diğer yerleri, `isDaylightSaving()` ise bir saat diliminin belirli
 bir anda yaz saatinde olup olmadığını verir. Her işlev “şimdi”yi bir bağımsız değişken olarak alır; saati ya da cihazın
@@ -199,15 +205,15 @@ LICENSES/       en üstteki simgenin lisansı (CC BY-SA 4.0)
 ```
 
 Her katalog, `en.ts` ile aynı anahtarlara ve yer tutuculara sahiptir; bunu tür denetleyicisi ve testler
-sağlar. Aracın okuduğu tüm biçimler `tests/parse.test.ts` dosyasındadır.
+sağlar. Aracın okuduğu tüm biçimler `tests/parse.test.ts` ve `tests/languages.test.ts` dosyalarındadır.
 
 ## Sınırlamalar
 
-- Yalnızca İngilizce tarihler okunur. “12月15日”, “15 décembre” ve benzerleri okunmaz; şehir adları (“Seoul time”),
-  “tomorrow” gibi sözcükler ve iki nokta üst üste olmadan yazılmış 24 saatlik saatler (“1800”) de okunmaz.
+- İngilizce şehir adları (“Seoul time”), “tomorrow” gibi sözcükler, ayı yazılmamış günler (“the 25th at 10 AM”) ve iki
+  nokta üst üste olmadan yazılmış 24 saatlik saatler (“1800”) okunmaz.
 - Küçük harfli kısaltmalar yalnızca am ya da pm’den hemen sonra okunur (“10am pst”): 24 saatlik bir saatten sonra
   “ist” ve “est” çoğu zaman Almanca ya da Fransızca sözcüklerdir.
-- Yılsız `12/15` tarih olarak okunmaz; bu yüzden “24/7” de tarih sayılmaz.
+- İngilizce bir metinde yılsız `12/15` tarih olarak okunmaz; bu yüzden “24/7” de tarih sayılmaz.
 - Tarayıcı, tarih ve saat alanlarını ve bunların açılır pencerelerini sayfanın değil kendi dilinde çizer.
 - Saat dilimi adları tarayıcıdan tarayıcıya değişir. Bir tarayıcıda bir saat diliminin o tarihteki adı yoksa daha
   kısa bir ad ya da şehir adı kullanılır.

@@ -28,7 +28,7 @@ const es419: Messages = {
   previousDay: 'Día anterior',
   daylightSaving: 'Horario de verano',
 
-  assumedToday: 'El texto no tiene fecha, así que se usó la fecha de hoy allá.',
+  assumedToday: 'No se encontró ninguna fecha en el texto, así que se usó la fecha de hoy allá.',
   zoneFromList: 'El texto no indica zona horaria, así que se usó la elegida en la lista.',
   outOfSeason: '{label} no se usa allá en esta fecha, así que se usó la hora local de ese día.',
   otherPlaces: '{label} también se usa en otros lugares.',

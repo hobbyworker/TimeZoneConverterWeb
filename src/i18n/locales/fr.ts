@@ -28,7 +28,7 @@ const fr: Messages = {
   previousDay: 'Veille',
   daylightSaving: "Heure d'été",
 
-  assumedToday: 'Le texte ne donne pas de date : la date du jour sur place a été utilisée.',
+  assumedToday: 'Aucune date trouvée dans le texte : la date du jour sur place a été utilisée.',
   zoneFromList: "Le texte n'indique pas de fuseau horaire : celui choisi dans la liste a été utilisé.",
   outOfSeason: "{label} n'est pas en vigueur sur place à cette date : l'heure locale de ce jour-là a été utilisée.",
   otherPlaces: '{label} est aussi utilisé ailleurs.',

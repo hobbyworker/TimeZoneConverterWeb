@@ -31,12 +31,14 @@ di browser dengan `Intl` bawaan browser: tanpa server, tanpa pustaka zona waktu,
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | nama bulan bahasa Inggris, dengan atau tanpa tahun |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | tanggal dengan hari di depan, bertitik, dan dengan tahun di depan |
 | `12/15/2026 10:00 AM PST` | bulan di depan, seperti di AS; hari di depan jika angka pertama lebih dari 12 |
+| `05/12/2026 18:00 CET` | hanya angka tanpa petunjuk lain: menurut urutan bahasa halaman — 5 Desember dalam bahasa Jerman, 12 Mei dalam bahasa Inggris |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | tanggal, waktu, dan nama zona waktu dalam semua 22 bahasa alat ini |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | waktu tanpa tanggal: hari ini di zona waktu itu |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | offset UTC dan ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | nama zona waktu yang ditulis lengkap |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | awal sebuah rentang, waktu pertama dari dua waktu |
 
-Alat ini mengenal 58 singkatan — UTC dan GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST, dan
+Alat ini mengenal 71 singkatan — UTC dan GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST, dan
 lainnya — dan menghitung waktu musim panas dari tanggalnya. Dua kasus berikut diputuskan dengan satu cara, disebutkan di
 layar, dan bisa dibaca dengan cara lain cukup dengan satu ketukan:
 
@@ -178,6 +180,10 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` menerima bahasa pembaca sebagai argumen kedua yang opsional. Bahasa itu hanya menentukan tanggal
+yang ditulis dengan angka saja: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` dibaca 5 Desember, dan tanpa bahasa
+12 Mei.
+
 `readings()` memberikan setiap cara membaca sebuah zona waktu (arti yang lazim, sesuai tulisan, tempat lain),
 `otherMeanings()` tempat-tempat lain yang dimaksud sebuah singkatan, dan `isDaylightSaving()` apakah sebuah zona sedang
 memakai waktu musim panas pada suatu momen. Setiap fungsi menerima “sekarang” sebagai argumen dan tidak pernah membaca
@@ -199,15 +205,15 @@ LICENSES/       lisensi ikon di bagian atas (CC BY-SA 4.0)
 ```
 
 Setiap katalog memiliki kunci dan placeholder yang sama dengan `en.ts`; pemeriksa tipe dan tes memastikan hal itu.
-Semua format yang bisa dibaca ada di `tests/parse.test.ts`.
+Semua format yang bisa dibaca ada di `tests/parse.test.ts` dan `tests/languages.test.ts`.
 
 ## Batasan
 
-- Hanya tanggal berbahasa Inggris yang dibaca. “12月15日”, “15 décembre”, dan sejenisnya tidak dibaca, begitu pula nama
-  kota (“Seoul time”), kata seperti “tomorrow”, atau waktu 24 jam tanpa titik dua (“1800”).
+- Nama kota dalam bahasa Inggris (“Seoul time”), kata seperti “tomorrow”, hari tanpa bulannya (“the 25th at 10 AM”),
+  dan waktu 24 jam tanpa titik dua (“1800”) tidak dibaca.
 - Singkatan berhuruf kecil hanya dibaca tepat setelah am atau pm (“10am pst”): setelah waktu 24 jam, “ist” dan “est”
   sering kali kata bahasa Jerman atau Prancis.
-- `12/15` tanpa tahun tidak dibaca sebagai tanggal, jadi “24/7” juga tidak.
+- Dalam teks berbahasa Inggris, `12/15` tanpa tahun tidak dibaca sebagai tanggal, jadi “24/7” juga tidak.
 - Browser menggambar kolom tanggal dan waktu, beserta pop-up-nya, dalam bahasanya sendiri, bukan bahasa halaman.
 - Nama zona waktu berbeda-beda di tiap browser. Jika browser tidak punya nama untuk suatu zona pada suatu tanggal, nama
   yang lebih pendek atau nama kotanya yang dipakai.

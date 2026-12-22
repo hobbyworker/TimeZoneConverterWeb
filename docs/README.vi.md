@@ -31,12 +31,14 @@ duyệt và chỉ dùng `Intl` có sẵn của trình duyệt: không cần máy
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | tên tháng tiếng Anh, có hoặc không có năm |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | ngày đứng trước, ngày tháng phân cách bằng dấu chấm và năm đứng trước |
 | `12/15/2026 10:00 AM PST` | tháng đứng trước như ở Mỹ; ngày đứng trước khi số đầu tiên lớn hơn 12 |
+| `05/12/2026 18:00 CET` | chỉ có số và không có dấu hiệu nào khác: theo thứ tự của ngôn ngữ trang — 5 tháng 12 trong tiếng Đức, 12 tháng 5 trong tiếng Anh |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | ngày, giờ và tên múi giờ bằng cả 22 ngôn ngữ của công cụ |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | giờ không có ngày: hôm nay tại múi giờ đó |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | độ lệch UTC và ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | tên múi giờ viết đầy đủ |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | đầu của một khoảng thời gian, giờ đầu tiên trong hai giờ |
 
-Công cụ biết 58 chữ viết tắt — UTC và GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST và các
+Công cụ biết 71 chữ viết tắt — UTC và GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST và các
 chữ khác — và tự tính giờ mùa hè theo ngày. Hai trường hợp sau được quy định đọc theo một cách, có ghi rõ trên màn hình,
 và chỉ cần chạm một lần là đọc theo cách khác:
 
@@ -173,6 +175,10 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` nhận ngôn ngữ của người đọc làm tham số thứ hai, không bắt buộc. Ngôn ngữ này chỉ quyết định các
+ngày viết toàn bằng số: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` là 5 tháng 12, còn không có ngôn ngữ thì là
+12 tháng 5.
+
 `readings()` cho mọi cách hiểu một múi giờ (nghĩa thông dụng, đúng như ghi, các nơi khác), `otherMeanings()` cho các nơi
 khác mà một chữ viết tắt chỉ tới, và `isDaylightSaving()` cho biết một múi giờ có đang áp dụng giờ mùa hè vào một thời
 điểm hay không. Mọi hàm đều nhận “bây giờ” làm tham số và không bao giờ tự đọc đồng hồ hay múi giờ của thiết bị.
@@ -193,15 +199,15 @@ LICENSES/       giấy phép của biểu tượng ở đầu trang (CC BY-SA 4.
 ```
 
 Mọi tệp ngôn ngữ có cùng các khóa và placeholder như `en.ts`; trình kiểm tra kiểu và các bài kiểm thử bảo đảm điều đó.
-Mọi định dạng mà công cụ đọc được đều có trong `tests/parse.test.ts`.
+Mọi định dạng mà công cụ đọc được đều có trong `tests/parse.test.ts` và `tests/languages.test.ts`.
 
 ## Hạn chế
 
-- Chỉ đọc được ngày viết bằng tiếng Anh. Không đọc được “12月15日”, “15 décembre” và những cách viết tương tự, cũng như
-  tên thành phố (“Seoul time”), các từ như “tomorrow”, hay giờ 24 tiếng không có dấu hai chấm (“1800”).
+- Không đọc được tên thành phố bằng tiếng Anh (“Seoul time”), các từ như “tomorrow”, ngày không kèm tháng (“the 25th
+  at 10 AM”) và giờ 24 tiếng không có dấu hai chấm (“1800”).
 - Chữ viết tắt viết thường chỉ được đọc khi đứng ngay sau am hoặc pm (“10am pst”): sau giờ 24 tiếng, “ist” và “est”
   thường là từ tiếng Đức hoặc tiếng Pháp.
-- `12/15` không có năm không được đọc là ngày, nên “24/7” cũng vậy.
+- Trong văn bản tiếng Anh, `12/15` không có năm không được đọc là ngày, nên “24/7” cũng vậy.
 - Trình duyệt vẽ các ô ngày và giờ, cùng các cửa sổ bật lên của chúng, bằng ngôn ngữ của chính trình duyệt chứ không phải
   ngôn ngữ của trang.
 - Tên múi giờ khác nhau tùy trình duyệt. Khi trình duyệt không có tên cho một múi giờ vào một ngày nào đó, công cụ dùng

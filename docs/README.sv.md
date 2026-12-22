@@ -31,12 +31,14 @@ egen `Intl`: ingen server, inget tidszonsbibliotek, inga anrop.
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | engelska månadsnamn, med eller utan år |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | dagen först, datum med punkter och datum med året först |
 | `12/15/2026 10:00 AM PST` | månaden först, som i USA; dagen först när det första talet är större än 12 |
+| `05/12/2026 18:00 CET` | bara siffror och inget annat som avgör: i samma ordning som på sidans språk – 5 december på tyska, 12 maj på engelska |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | datum, tider och namn på tidszoner på verktygets alla 22 språk |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | en tid utan datum: i dag i den tidszonen |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | UTC-förskjutningar och ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | utskrivna namn på tidszoner |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | början av ett intervall, den första av två tider |
 
-Verktyget känner till 58 förkortningar – UTC och GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST,
+Verktyget känner till 71 förkortningar – UTC och GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST,
 AEST och resten – och räknar ut sommartid från datumet. Två fall avgörs på ett bestämt sätt, vilket anges på skärmen,
 och kan läsas på ett annat sätt med ett tryck:
 
@@ -174,6 +176,9 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` tar läsarens språk som ett valfritt andra argument. Det avgör bara datum som skrivs med enbart
+siffror: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` ger 5 december, och utan språk 12 maj.
+
 `readings()` ger alla sätt att läsa en tidszon (det vanliga, som det står, andra platser), `otherMeanings()` de andra
 platser som en förkortning står för, och `isDaylightSaving()` om en tidszon har sommartid vid ett visst ögonblick.
 Varje funktion tar ”nu” som argument och läser aldrig själv av klockan eller enhetens tidszon.
@@ -194,15 +199,15 @@ LICENSES/       licensen för ikonen högst upp (CC BY-SA 4.0)
 ```
 
 Varje katalog har samma nycklar och platshållare som `en.ts`; typkontrollen och testerna ser till det. Alla format som
-verktyget läser finns i `tests/parse.test.ts`.
+verktyget läser finns i `tests/parse.test.ts` och `tests/languages.test.ts`.
 
 ## Begränsningar
 
-- Bara engelska datum läses. ”12月15日”, ”15 décembre” och liknande läses inte, och inte heller stadsnamn
-  (”Seoul time”), ord som ”tomorrow” eller 24-timmarstider utan kolon (”1800”).
+- Engelska stadsnamn (”Seoul time”), ord som ”tomorrow”, en dag utan månad (”the 25th at 10 AM”) och 24-timmarstider
+  utan kolon (”1800”) läses inte.
 - Förkortningar med små bokstäver läses bara direkt efter am eller pm (”10am pst”): efter en 24-timmarstid är ”ist”
   och ”est” ofta tyska eller franska ord.
-- `12/15` utan år läses inte som ett datum, så inte heller ”24/7” blir ett.
+- I en engelsk text läses `12/15` utan år inte som ett datum, så inte heller ”24/7” blir ett.
 - Webbläsaren ritar fälten för datum och tid, och deras popup-fönster, på sitt eget språk i stället för sidans.
 - Tidszonernas namn varierar mellan webbläsare. När en webbläsare saknar namn för en tidszon vid ett visst datum
   används ett kortare namn eller staden.

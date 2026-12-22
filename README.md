@@ -31,12 +31,14 @@ entirely in the browser with the browser's own `Intl`: no server, no time zone l
 | `Dec 15, 10:00 AM PST` · `December 15, 2026 at 10:00 a.m. PT` · `Sept. 9 at 1 p.m. ET` | English month names, with or without the year |
 | `15 December 2026, 18:00 GMT` · `15.12.2026 um 20:00 CET` · `2026/12/15 09:00 JST` | day first, dotted and year-first dates |
 | `12/15/2026 10:00 AM PST` | month first, as in the US; day first when the first number is over 12 |
+| `05/12/2026 18:00 CET` | numbers only, with nothing else to tell: in the order of the page's language — 5 December in German, May 12 in English |
+| `12월 15일 오전 10:00 PT` · `15 décembre à 16h59, heure de Paris` · `15.12. um 16 Uhr MEZ` | dates, times and time zone names in all 22 languages of the tool |
 | `3 PM ET` · `noon ET` · `22:00 CET` · `9:30 PM (CEST)` | a time with no date: today in that time zone |
 | `18:00 UTC+9` · `6 PM GMT-5` · `10:00 +0900` · `2026-12-15T10:00:00-08:00` · `18:00Z` | UTC offsets and ISO 8601 |
 | `10 a.m. Pacific Time` · `7 PM Eastern Standard Time, January 5` | time zone names written out |
 | `10–11 AM PT` · `10 a.m. PT / 1 p.m. ET` | the start of a range, the first of two times |
 
-It knows 58 abbreviations — UTC and GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST
+It knows 71 abbreviations — UTC and GMT, PT · PST · PDT, ET · EST · EDT, CET · CEST, BST, IST, JST, KST, AEST
 and the rest — and works out daylight saving time from the date. Two cases are settled one way, said on screen,
 and can be read another way with one tap:
 
@@ -174,6 +176,9 @@ if (read.ok) {
 }
 ```
 
+`parseWrittenTime()` takes the reader's language as an optional second argument. It only settles dates written in
+numbers: `parseWrittenTime('05/12/2026 18:00 CET', 'de')` reads 5 December, and without a language May 12.
+
 `readings()` gives every way to read a time zone (the usual one, as written, other places), `otherMeanings()`
 the other places an abbreviation stands for, and `isDaylightSaving()` whether a zone is on daylight saving time
 at a moment. Every function takes "now" as an argument and never reads the clock or the device's time zone by
@@ -195,15 +200,15 @@ LICENSES/       the licence of the icon at the top (CC BY-SA 4.0)
 ```
 
 Every catalog has the same keys and placeholders as `en.ts`; the type checker and the tests make sure of it.
-Every format it reads is in `tests/parse.test.ts`.
+Every format it reads is in `tests/parse.test.ts` and `tests/languages.test.ts`.
 
 ## Limitations
 
-- Only English dates are read. "12月15日", "15 décembre" and the like aren't, nor are city names ("Seoul time"),
-  words like "tomorrow", or 24-hour times without a colon ("1800").
+- City names in English ("Seoul time"), words like "tomorrow", a day without its month ("the 25th at 10 AM") and
+  24-hour times without a colon ("1800") aren't read.
 - Small-letter abbreviations are read only right after am or pm ("10am pst"): after a 24-hour time, "ist" and
   "est" are often German or French words.
-- `12/15` without a year isn't read as a date, so "24/7" isn't one either.
+- In an English text, `12/15` without a year isn't read as a date, so "24/7" isn't one either.
 - The browser draws the date and time fields, and their pop-ups, in its own language rather than the page's.
 - Time zone names vary from browser to browser. When one has no name for a zone at a date, a shorter name or
   the city is used.

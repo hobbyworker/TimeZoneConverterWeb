@@ -28,7 +28,7 @@ const sv: Messages = {
   previousDay: 'Föregående dag',
   daylightSaving: 'Sommartid',
 
-  assumedToday: 'Texten har inget datum, så dagens datum på platsen användes.',
+  assumedToday: 'Inget datum hittades i texten, så dagens datum på platsen användes.',
   zoneFromList: 'Texten har ingen tidszon, så tidszonen som valts i listan användes.',
   outOfSeason: '{label} används inte där det här datumet, så den lokala tiden den dagen användes.',
   otherPlaces: '{label} används även på andra platser.',
